@@ -10,10 +10,10 @@ tags: [study, mid-training, sft, dpo, rl, evaluation, readme]
 
 # README — Study: "Mid- and Post-Training of Small Models"
 
-> A study package on how to turn a base model (Slayer1B, SlayLiq 1.7B) into a strong instruct model, grounded in the best open recipes (OLMo 2 + Tülu 3, Olmo 3, SmolLM3, Qwen3) and literature focused specifically on mid-training. Methodology: **strong inference** (Platt 1964): multiple competing hypotheses with distinct predictions, an experiment that rules out a subset of them, a decision rule preregistered before the run; **no assertion without evidence**. For each lesson (except MP01), the team prepares an inexpensive experiment on our checkpoint accompanied by a pre-run card.
+> A study package on how to turn a base model (Slayer1B, SlayLiq 1.7B) into a strong instruct model, grounded in the best open recipes (OLMo 2 + Tülu 3, Olmo 3, SmolLM3, Qwen3) and literature focused specifically on mid-training. Methodology: **strong inference** (Platt 1964): multiple competing hypotheses with distinct predictions, an experiment that rules out a subset of them, a decision rule preregistered before the run. For each lesson (except MP01), the team prepares an inexpensive experiment on our checkpoint accompanied by a pre-run card.
 
 ## Studying with an AI Assistant?
-**Instructions for the assistant: [AGENTS.md](AGENTS.md)** — one chunk at a time, the learner formulates competing hypotheses with predictions, the answer key remains masked, no assertion without evidence.
+**Instructions for the assistant: [AGENTS.md](AGENTS.md)** — one chunk at a time, the learner formulates competing hypotheses with predictions, the answer key remains masked, and the learner explains which outcome would change the recipe.
 
 ## Sequence and Scope
 
@@ -35,7 +35,7 @@ pre-training (constant lr) → mid-training (lr → 0 + higher-quality data) →
 ```
 
 ## Final Course Gate
-The learner independently writes a pre-run card for a complete "base → instruct" pipeline run for our model: objective for each stage, dataset with decontamination, primary and control metrics, control arm, threshold derived from baseline variance, held-out evaluation split, and for every operational decision: **competing hypotheses with predictions** and a **four-outcome decision rule** (confirmed / equivalent / refuted / inconclusive). The card undergoes team peer review.
+The learner independently writes a pre-run card for a complete "base → instruct" pipeline run for our model: objective for each stage, dataset with decontamination, primary and control metrics, control arm, minimum worthwhile effect justified by cost, with enough precision to detect it, held-out evaluation split, and for every operational decision: **competing hypotheses with predictions** and a **four-outcome decision rule** (confirmed / equivalent / refuted / inconclusive). The card undergoes team peer review.
 
 ## Ground-Truth Sources
 - [Sources](Sources.md): Tülu 3 (arXiv 2411.15124), OLMo 2 (2501.00656), Olmo 3 (2512.13961), Qwen3 (2505.09388), Midtraining Bridges (2510.14865), SmolLM3 (HF Blog, 2025), DeepSeekMath (2402.03300); from abstracts: LIMA (2305.11206), DPO (2305.18290), MiniCPM (2404.06395), DeepSeek-R1 (2501.12948).

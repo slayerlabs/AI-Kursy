@@ -2,7 +2,9 @@
 
 Free courses on building small language models, based on **real work by the SlayerLabs team**: each lesson starts with our case and our numbers, only then moving on to theory and literature. You learn from decisions we actually made, including our mistakes and what we still do not know.
 
-> **Principle across all courses:** "the claim in the dock." No claim without evidence: an empirical measurement figure or a primary source with section or table number. When there is no evidence, we write "we don't know" and how to verify it.
+> **What result would change what you do next?** Start with a decision and a baseline you trust. Before running a comparison, predict what will happen, decide how large a gain would justify the cost, and check whether your evaluation can resolve it. Afterward, explain what the comparison established, what else could account for the result, and whether to adopt the change, keep the baseline, or investigate further.
+
+For example, suppose a model answers more multiple-choice questions correctly after training on letter-formatted answers. Before paying for another training run, shuffle the choices on the same questions and score both checkpoints again. If the gain follows the answer letter, that changes what you would put into the next data mix. If it survives the shuffle, format bias alone explains less of the gain. This is a proposed diagnostic.
 
 ## Courses
 
@@ -14,7 +16,7 @@ Free courses on building small language models, based on **real work by the Slay
 **Who this is for:** anyone who knows Python basics and understands what a language model is, wanting to understand *why* models are built one way and not another. No GPU required: lessons can be completed purely by reading and thinking; hands-on exercises are optional.
 
 **What you will gain:**
-- ability to explain and defend a design decision with numbers, not belief;
+- ability to decide which change is worth testing and explain what each plausible outcome would change;
 - recognition of typical pitfalls: tests "rigged for the result", dead tokens, compression confused with downstream quality, comparisons lacking seed noise;
 - ability to design a fair experiment: criterion and forecast written down **before** looking at the numbers.
 
@@ -43,7 +45,7 @@ Each course includes an **`AGENTS.md`** file—an instruction set for an AI assi
 If you are an AI assistant visiting this repo:
 - the **entry point** is `AGENTS.md` in the course directory requested by the learner (`tokenizers/AGENTS.md`, `mid-post-training/AGENTS.md`); the root directory also contains a concise [`AGENTS.md`](AGENTS.md) with a roadmap;
 - deliver **one chunk at a time** and wait for "next"; **do not reveal the key** before the learner answers;
-- draw evidence **only** from the lessons and `Sources.md`; when a number is missing, say "I don't know" rather than guessing;
+- ground empirical claims in the lessons and source records. Ask which uncertainty matters to the decision and what observation could resolve it;
 - teach in English and define technical terms on first use (glossaries: `Glossary.md`).
 
 ## Lesson Structure
@@ -55,7 +57,7 @@ If you are an AI assistant visiting this repo:
 | hypothesis on trial | look for competing explanations with forecasts, then compare with the key |
 | answer key | reveal only after providing your own answer |
 | exercise | predict the outcome, then verify |
-| sparring (tokenizers course) | answer questions "from the floor": number, source, honest "we don't know" |
+| sparring (tokenizers course) | answer questions "from the floor": explain which evidence changes the decision and why |
 
 ## Fair Disclosure on Materials
 
@@ -68,7 +70,7 @@ If you are an AI assistant visiting this repo:
 
 Write all repository content in English, including documentation, lessons, exercises, code comments, filenames, and directory names. Keep datasets, quoted source text, and benchmark inputs in their original language when the wording matters. Explain those examples in English. Use plain text labels for lesson sections and omit emoji.
 
-Found a bug, ambiguity, or have a better source? Open an **issue** or a **pull request**. The most valuable comments are of the form "this claim lacks proof" or "here the number does not match the source."
+Found a bug, ambiguity, or have a better source? Open an **issue** or a **pull request**. In a review, identify the decision at stake and the issue most likely to change it. For example, if two training arms differ in both schedule and data, describe the missing comparison that isolates the effect attributed to the data.
 
 ## License and Citation
 
