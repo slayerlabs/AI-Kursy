@@ -56,6 +56,16 @@ Wzorzec: **każda reguła w etapie uczenia musi być tą samą regułą co w kod
 
 ✅ Sprawdzenie: dlaczego martwy token to strata nawet wtedy, gdy model działa?
 
+## 📖 Porcja 4 — koszt czystego podziału: nowe linie w promptach (8.12.2026)
+
+Czysty podział ma cenę. Na 2 575 polskich promptach (WildChat) test konkurencyjnych wyjaśnień pokazał, że **spłaszczenie formatowania** (nowe linie i spacje na końcu linii → jedna spacja) podnosi kompresję v9.1 o **+0,32 B/token**, a v8 tylko o **+0,04**. Emoji i znaczniki markdown nie różnią tokenizerów.
+
+Mechanizm: v8 skleja interpunkcję z nową linią (`)\n`, ` {\n`, `.\n`, `:\n`, razem ~11 000 takich tokenów w tych promptach), a v9.1 **zawsze izoluje nową linię** (to jest właśnie „czysty podział”). W promptach z nową linią v9.1 ma 12,6% tokenów z samych białych znaków, v8 6,9%.
+
+To nie jest argument przeciw czystemu podziałowi, tylko **koszt po drugiej stronie wagi**: ta sama izolacja daje spójniejsze wcięcia w kodzie (TokEval: 0,32 vs 0,16). Czy warto ją luzować (np. interpunkcja na końcu linii z `\n`), rozstrzygnie test na modelu 150M (błędy wcięć, MBPP), a nie kompresja.
+
+✅ Sprawdzenie: dlaczego wynik „v9.1 traci na promptach przez nowe linie” nie wystarcza, żeby zmienić regex?
+
 ## 🔁 Teza na ławie
 
 **Teza:** „Regex to szczegół implementacyjny. Liczy się słownik.”
