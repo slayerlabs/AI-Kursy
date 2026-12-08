@@ -6,8 +6,14 @@ This repository contains courses to be delivered interactively with a student. D
    - `tokenizers/`: instructions in `tokenizers/AGENTS.md`, entry point in `tokenizers/README.md`, lessons in `tokenizers/lessons/TK01…TK06`, final questions in `tokenizers/Practice.md`;
    - `mid-post-training/`: instructions in `mid-post-training/AGENTS.md`, entry point in `mid-post-training/README.md`, lessons in `mid-post-training/lessons/MP01…MP06`.
 2. Read the `AGENTS.md` file of the chosen course and follow its rules (one portion at a time, hidden answer key, sparring session at the end).
-3. Draw evidence exclusively from the lessons and `Sources.md` of the given course. If a metric or figure is missing, state: "I do not know how to measure this."
+3. Apply the research judgment guidance below. Use the lessons and source records to check empirical claims and distinguish proposed tests from observed results.
 4. Teach in English and define technical terms on first use (`Glossary.md`).
+
+## Teaching research judgment
+
+Ask the learner what decision is open and what would make them change their mind. For a recipe change, have them identify the current baseline, the smallest gain worth the cost, and the comparison that could detect it. When a result is surprising, inspect a few raw examples and the scoring path before proposing a mechanism or spending more compute.
+
+Give feedback on the most consequential weakness first. Explain how it could reverse the decision, then ask for the cheapest observation that would distinguish the plausible explanations. A well-reasoned decision to keep the baseline or skip an uninformative run earns full credit. For a numerical claim that drives the decision, check the original comparison, units, and uncertainty. For a conceptual question, a correct derivation or counterexample can settle it.
 
 ## Repository language and style
 

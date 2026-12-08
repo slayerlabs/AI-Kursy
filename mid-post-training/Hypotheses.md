@@ -17,14 +17,14 @@ This file replaces earlier "dialectic threads" (thesis, antithesis, synthesis, g
 3. **recycling**: the next question follows directly from the outcome (pre-registered);
 4. control question before every run: **"what result would falsify what we assume?"**
 
-Because this is an engineering course, **a decision sits above the explanation table** (what we will do differently) with a minimum practical effect size that matters to us (δ). The same run must settle both "why" and "whether to act".
+Because this is an engineering course, **a decision sits above the explanation table** (what we will do differently) with a minimum practical effect size that matters to us (δ). A comparison can justify adopting a complete recipe while leaving its mechanism open. Fund a separate ablation if knowing which component helped would change the next recipe.
 
 ## Decision rule (shared across all hypotheses)
 
 - **confirmed:** difference ≥ δ and 95% confidence interval excludes 0;
-- **equivalent:** entire interval falls within ±δ (only this constitutes "no effect");
+- **equivalent:** entire interval falls within ±δ (practical equivalence at the chosen margin);
 - **refuted:** difference ≤ −δ and interval excludes 0;
-- **inconclusive:** everything else → add seeds or items, not narrative interpretation.
+- **inconclusive:** otherwise retain the baseline. Extend the comparison only under a prespecified follow-up rule and when the information is worth its cost.
 
 **Noise [EST.]:** for accuracy p ≈ 0.5, the standard error of a single arm is √(p(1−p)/n), approx. 1.6 pp at n = 1,000; the difference between two independent arms is ~2.2 pp. For the confidence interval to fit within ±2 pp, ~5,000 items are needed, whereas with **paired** evaluation on identical questions (McNemar), 2,000–3,000 are typically sufficient (assuming 20–30% discordant pairs). Run-to-run variance across training seeds is measured separately (≥ 3 seeds). **Statistics is the floor, not the method:** the best experiments produce effects so large that statistical tests are barely necessary (e.g., chat tokens in Olmo 3 shifted GSM8K from 49 to 0).
 

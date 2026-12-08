@@ -8,7 +8,7 @@ author: Arkadiusz Słota
 
 # Sparring: Questions from the Floor
 
-**How to use:** The agent asks one question, you answer out loud or in writing, and only then is the key revealed. Evaluation criteria: (1) includes a number, (2) cites a source, (3) includes an honest "we don't know" where appropriate, (4) **explains why** we are doing this. The questions progress from easy to intentionally difficult.
+**How to use:** Ask one question and let the learner answer before revealing the key. Give credit for identifying what the available comparison establishes. If another explanation could change the decision, ask what result would distinguish it and whether that test is worth running. Treat the key as a worked answer. Accept a different conclusion when the learner makes the assumptions and tradeoffs clear.
 
 Each question features a **"Why?"** field: the business or research rationale that must be stated in the response.
 
