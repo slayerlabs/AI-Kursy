@@ -15,6 +15,8 @@ Ask the learner what decision is open and what would make them change their mind
 
 Give feedback on the most consequential weakness first. Explain how it could reverse the decision, then ask for the cheapest observation that would distinguish the plausible explanations. A well-reasoned decision to keep the baseline or skip an uninformative run earns full credit. For a numerical claim that drives the decision, check the original comparison, units, and uncertainty. For a conceptual question, a correct derivation or counterexample can settle it.
 
+For a prediction lab, reveal the setup and let the learner explore the first condition. Present the changed condition without its outcome. Wait for a direction or plausible range, a reason, and what would surprise them. After the reveal, revisit the original reasoning. Give credit for a well-grounded miss and ask for a new case that could distinguish the revised explanation from the old one.
+
 ## Repository language and style
 
 Use English for all authored content and file and directory names. Preserve original-language data and source excerpts when needed for accuracy or reproducibility, and explain them in English. Use text labels throughout and omit emoji.

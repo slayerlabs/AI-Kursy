@@ -32,7 +32,20 @@ OLMo 2 tests a data source via a short decay run on an approximate 50/50 mix of 
 - slight duplication helps: 2× → 66.0;
 - data formatting can matter more than content: TinyGSM formatted as code → 25.0, the same material rewritten in MIND style → 65.5.
 
-## Case 1 — decay alone improves the average, but degrades math
+## Prediction lab
+
+**Explore.** In the microanneals above, increasing the domain share from 10% to 35% moved GSM* from 61.0 to 63.5. Reformatting TinyGSM moved the score much further. You can afford two branches from the same checkpoint to decide whether to curate math data for the decay phase. Sketch the two branches. Which settings must match for their difference to tell you anything about the purchase?
+
+**Predict before reading Case 1.** A separate OLMo 2 comparison starts at 28.5 on GSM*. One branch decays the learning rate on the existing mix. The other decays it with added math data. Write a plausible score range for each branch. Which prediction are you more confident in, and why? Record whether a gap of three correct answers on 200 questions would change your recommendation.
+
+<details>
+<summary>Reveal the reported outcome and revisit the decision</summary>
+
+The existing-mix branch scored 27.0 and the math-data branch 52.0. On 200 questions their difference is 50 additional correct answers in aggregate. The difference between the starting checkpoint and existing-mix branch amounts to only three answers. These comparisons answer different questions. Which one bears on data curation? If your forecast missed, consider whether you assumed a response to data share would transfer across mixtures and training regimes. Before adopting the change for your own model, choose one general-capability guardrail and explain what regression would outweigh the math gain. The source record identifies the OLMo 2 comparison in Table 11. [Course sources](../Sources.md)
+
+</details>
+
+## Case 1 — separating the schedule and data comparisons
 
 OLMo 2, 50B anneal from checkpoint 4T on the pretraining mix (without new data): OLMES 69.6 → 74.0, MMLU 59.8 → 61.8, but GSM* 28.5 → 27.0. Adding math data raises GSM* to 52.0 (Table 11). Test that catches this: a separate "decay on old data" branch run alongside "decay on new data," using the exact same schedule.
 

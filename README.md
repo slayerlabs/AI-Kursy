@@ -28,6 +28,12 @@ For example, suppose a model answers more multiple-choice questions correctly af
 3. At **claim on trial**, try to challenge the hypothesis yourself first, only then reveal the **answer key**.
 4. At the end of the tokenizers course, take the **[sparring](tokenizers/Practice.md)**: 18 questions "from the floor," each with an answer.
 
+### Practice predicting an unseen result
+
+Try the [digit grouping lab](tokenizers/lessons/TK04-Digits-NFD-and-Special-Tokens.md#prediction-lab) or the [mid-training lab](mid-post-training/lessons/MP02-Mid-Training-Annealing-and-Data.md#prediction-lab). Both fit on a laptop. Explore the first case, commit to a prediction for the changed condition, then reveal the outcome. Keep your original prediction alongside the observation. If you missed, identify the assumption you would change and try it on a fresh case.
+
+This exercise format draws on the experiment assignments and held-out prediction quizzes in [Stanford CS 312, Deep Learning Alchemy](https://deep-learning-alchemy.github.io/).
+
 ### With an AI Assistant (Recommended)
 Each course includes an **`AGENTS.md`** file—an instruction set for an AI assistant to guide you like a tutor: one chunk at a time, check questions, hidden keys, sparring at the end.
 
