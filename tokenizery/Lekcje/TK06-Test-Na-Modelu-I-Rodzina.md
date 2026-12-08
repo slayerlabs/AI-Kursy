@@ -41,18 +41,22 @@ Twój wcześniejszy test (38,9M, 1 ziarno): A lepsze od B o 0,37% BPB na walidac
 - **Literatura:** Schmidt i in. 2024: 54 modele po 350M (+ 1,3B i 2,4B); Lotz i in. 2025: 350M przewiduje istotne różnice tokenizerów widoczne przy 2,7B, a w ustawieniach wielojęzycznych (nasz przypadek) różnice są trwałe.
 - **Kod przy małej skali „leży na podłodze”:** efekty czystego podziału (MBPP, błędy wcięć) widać dopiero ~1B. Dlatego w etapie 1a decydują tylko PL i EN; kod raportujemy bez decyzji. Etap 1b (150M) i ewentualnie ~1B tylko po sygnale.
 
-## 📖 Porcja 3b — pierwsze liczby z przesiewu 30M (7.12, 2 z 3 ziaren; wynik roboczy)
+## 📖 Porcja 3b — wynik przesiewu 30M (7–8.12.2026, 3 ziarna, werdykt liczony skryptem z reguł karty)
 
-| BPB vs v8 (mniej = lepiej) | PL | EN | kod | agent | kroki treningu |
-|---|---:|---:|---:|---:|---:|
-| v7 | +0,05% | **−1,07%** | **+0,91%** | −0,66% | 86 440 |
-| v9 | +0,06% | −0,50% | +0,15% | −0,70% | **79 590** |
-| tok64k | **+1,09%** | −0,13% | **+1,33%** | 0,00% | 81 190 |
+| BPB vs v8 (mniej = lepiej) | PL | EN | kod | agent | kroki treningu | do testu 150M? |
+|---|---:|---:|---:|---:|---:|---|
+| **v9.1 (`v9-xd3b`)** | −0,11% remis | **−0,59% wygrana** | −0,09% | −0,59% | **77 840 (−5,4%)** | **tak** |
+| v7 | +0,10% remis | **−0,94% wygrana** | +1,16% | −0,63% | 86 440 (+5,0%) | tak |
+| v9 | +0,16% remis | −0,38% remis | +0,31% | −1,09% | 79 590 (−3,3%) | nie (same remisy) |
+| tok64k | **+1,24% przegrana** | +0,03% remis | +1,66% | −0,09% | 81 190 (−1,4%) | nie |
 
-Trzy lekcje:
+W etapie 1a decydują PL i EN (kod i agent bez decyzji). v9.1 to jedyny tokenizer, który nie jest gorszy od v8 w żadnej domenie, przy najmniejszej liczbie kroków.
+
+Cztery lekcje:
 1. **Kompresja ≠ jakość.** tok64k ma najlepszą kompresję polskiego na dev, a model z nim ma **najgorszy** BPB na polskim. Tokenizer, który „lepiej ściska”, nie musi dawać łatwiejszego do nauczenia tekstu.
 2. **Równe bajty to nie równe obliczenia.** Lepiej kompresujący tokenizer robi mniej kroków na ten sam tekst (v9 o 8,6% mniej niż v7). Remis w BPB przy mniejszej liczbie kroków to więc zysk obliczeniowy. Dlatego w karcie jest miara pomocnicza: BPB przy równych FLOP.
-3. **Reguły czyta się z karty, nie z pamięci.** Dwa błędy pierwszej interpretacji, oba poprawione publicznie w ciągu 25 minut: (a) próg trzeba liczyć z rozrzutu każdej domeny osobno (na agencie 2·SD = 1,13%, więc −0,70% to remis); (b) w etapie 1a decydują **tylko PL i EN**. Według karty do 1b przechodzi więc **v7** (EN −1,07%, PL remis), a nie v9 (same remisy). Od tej pory werdykt liczy skrypt oceny z regułami karty testu.
+3. **Reguły czyta się z karty, nie z pamięci.** Dwa błędy pierwszej interpretacji (po 2 ziarnach), oba poprawione publicznie w ciągu 25 minut: (a) próg trzeba liczyć z rozrzutu każdej domeny osobno (na agencie 2·SD ≈ 1,1%, więc −0,70% to remis); (b) w etapie 1a decydują **tylko PL i EN**. Od tej pory werdykt liczy skrypt oceny z regułami karty testu.
+4. **„Na progu” to nie wynik.** Po 2 ziarnach v9 miał na EN −0,50% przy progu 0,5%; po 3 ziarnach −0,38%, czyli remis. Gdyby wtedy ogłosić „wygraną”, trzeba by ją cofać. Stąd wynik „nierozstrzygnięte” w regule decyzji (więcej ziaren albo skala, nie interpretacja).
 
 ✅ Sprawdzenie: dlaczego „v9 ma remis w BPB” to i tak argument za v9?
 

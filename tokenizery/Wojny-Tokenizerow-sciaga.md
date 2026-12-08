@@ -77,7 +77,7 @@ Testy końcowe (raz, tylko dla zwycięzców): v9.1-64K vs v9: matma +8,4%, czat 
 
 ## 5. Czego nie wiemy (powiedzieć sami, zanim zapytają)
 
-- Czy przewaga kompresji przełoży się na BPB i jakość modelu (przesiew w toku).
+- **Przesiew 30M (3 ziarna, 8.12):** v9.1 wygrywa z v8 na EN (−0,59% BPB), remisuje na PL (−0,11%), nie jest gorszy w żadnej domenie i potrzebuje 5,4% mniej kroków; v7 wygrywa na EN (−0,94%), ale przegrywa na kodzie (+1,16%); v9 (PR #37) same remisy; tok64k przegrywa na PL (+1,24%). **Nie wiemy jeszcze**, czy to się utrzyma przy 150M (test v9.1 / v7 / v8 przed nami).
 - Porównania 32K vs 32K z tokenizerem „tylko trajektorie” nie ma (nasze są większe).
 - Cyfry po 3 vs pojedynczo: wybór kompresja vs arytmetyka nie jest zmierzony na modelu.
 - **Zewnętrzny zestaw TokEval (EPFL, COLM 2026)** potwierdza nasze mocne strony (cyfry od prawej: jedyne F1 = 1,00; wcięcia 2× lepsze niż v8; 0 martwych), ale pokazuje też **niższe dopasowanie tokenów do granic składni kodu (AST) niż v8** (0,43 vs 0,52), bo superwordy sklejają elementy składni. W TokEval ta miara przewidywała MBPP. Nie wiemy, czy wygra lepsza obsługa nowych linii, czy to; rozstrzyga przesiew 150M.
