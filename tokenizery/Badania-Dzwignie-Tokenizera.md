@@ -8,6 +8,8 @@ stan: v0.1 (przed liczbami wariantów sw24k/sw32k/agent20/pl2)
 # Dźwignie tokenizera: research i nitki dialektyczne
 
 > Zapis historyczny z 7–8.12.2026 w starej formie (teza/antyteza). Od 8.12 nowe badania prowadzimy metodą silnego wnioskowania: konkurencyjne wyjaśnienia z prognozami i eksperyment rozstrzygający.
+>
+> **Errata po recenzji (8.12.2026):** „testy końcowe” z tego zapisu użyliśmy dla kolejnych zwycięzców, więc stały się dev (TK05); „+2,9%” to wynik na naszym dev; „v9” to dwa artefakty: `7cede60c` (wynik 15:13Z, N11) i `1136fd93` (PR #37, baza N13). Lista zmian: [README kursu](README.md).
 
 **Zasada Arka (7.12, 15:01Z):** „Robimy pod kompetencje tokenizera i jego sprawność niezależnie, kto testuje”. Przekładam to na trzy reguły pomiaru, zanim ruszymy jakąkolwiek dźwignię:
 
@@ -69,7 +71,7 @@ stan: v0.1 (przed liczbami wariantów sw24k/sw32k/agent20/pl2)
 
 | wariant | średnia geom. | zmiana vs v9 | warunki |
 |---|---:|---:|---|
-| v9 (16K superwordów) | 4,784 | — | spełnia |
+| v9 (16K superwordów, `7cede60c`) | 4,784 | — | spełnia |
 | sw24k | 4,789 | +0,1% | PL < v9 |
 | sw32k | 4,789 | +0,1% | PL < v9 |
 | agent20 | 4,775 | −0,2% | PL < v9 |
@@ -78,7 +80,7 @@ stan: v0.1 (przed liczbami wariantów sw24k/sw32k/agent20/pl2)
 - **N8 (superwordy):** prognoza agent +3–6%, wynik +0,4%. Etap superwordów nasyca się: sw32k ma tylko +543 tokenów ze spacją w środku więcej niż sw24k. **Zamknięte: 16K wystarcza przy 64K.**
 - **N9 (źródła PL):** prognoza PL +1–2%, wynik +0,3% na FLORES. **Zamknięte: przy 64K różnorodność źródeł daje mało;** przewaga tok64k na FLORES-pl ma inne źródło (do sprawdzenia: różnice regexu albo dopasowanie korpusu Ani do tekstu encyklopedycznego).
 - **N10 (agent 20%):** prognoza „nie przejdzie”, trafiona; zysk agenta +0,1%.
-- **N11 (Rényi):** v9 0,4779 > tok64k 0,4716 > v8 0,4530; warianty w granicach ±0,001. Bez sygnału ostrzegawczego.
+- **N11 (Rényi, α = 2,5, nasz dev v1: PL, EN, kod, agent):** v9 (`7cede60c`) 0,4779 > tok64k 0,4716 > v8 0,4530; warianty w granicach ±0,001. Bez sygnału ostrzegawczego.
 - **Wniosek:** przy 64K metoda jest wyciśnięta. Duże dźwignie to rozmiar słownika (128K: +10% średnio) i wynik na modelu (przesiew).
 - **N8, hipoteza konkurencyjna (15:14Z):** nasycenie może wynikać z **małej próbki etapu superwordów** (`--stage2-every 4`, ~575 MB), a nie z braku fraz. Test: `v9-s2all` (etap 2 na całej próbce ~2,3 GB), mierzony tym samym kryterium. Jeśli też < 0,5%, N8 zamknięte na dobre. **N8 otwarte do tego wyniku.**
 
@@ -91,12 +93,14 @@ stan: v0.1 (przed liczbami wariantów sw24k/sw32k/agent20/pl2)
 
 | wariant | średnia 6 dev | kod / v8 | R2L | nieosiągalne | werdykt |
 |---|---:|---:|---:|---:|---|
-| v9-math8-pl30 (PR #37) | 4,673 | 98,3% | 100% | 0 | baza |
+| v9-math8-pl30 (PR #37, `1136fd93`) | 4,673 | 98,3% | 100% | 0 | baza |
 | `v9-xd` (czysty przepis Olka) | 4,831 (+3,4%) | 100% | **19%** | 0 | odpada na R2L (uczy się całych liczb: `1234567` → `12345|67`) |
 | `v9-xd3` (superwordy tylko przez liczby ≤ 3 cyfr po niecyfrze) | 4,813 | 99,8% | 100% | **283** | odpada: tokeny zaczynające się od cyfry (`1,`, `0x`) nie powstaną samodzielnie, bo regex nigdy nie zaczyna kawałka od cyfry |
 | **`v9-xd3b`** (jak xd3 + odrzucone superwordy zaczynające się od cyfry) | **4,810 (+2,9%)** | **99,7%** | **100%** | **0** | **zwycięzca** |
 
-Testy końcowe `v9-xd3b` (raz): matematyka +8,4%, czat PL +2,9%, czat EN +3,1%, sesje agentów +2,0% wobec bazy. Zgodność z llama.cpp 422/422 (nowy typ `slayer-clean-lines-xd3`). Ramię F w przesiewie 30M.
+**+2,9% to wynik na naszym dev v2.** Na cudzym, zamrożonym teście (KLEJ PL + WikiText, HumanEval, MBPP, GSM8K, BFCL; średnia 10 domen, B/token): v9.1-64K 4,62 vs pOnczek v2 4,58 vs tok64k 4,34.
+
+Testy „końcowe” `v9-xd3b` (wobec bazy; errata: te zestawy były już użyte dla v9, więc to dev): matematyka +8,4%, czat PL +2,9%, czat EN +3,1%, sesje agentów +2,0%. Zgodność z llama.cpp 422/422 (nowy typ `slayer-clean-lines-xd3`). Ramię F w przesiewie 30M (dopisane po starcie; wynik eksploracyjny, po korekcie nierozstrzygnięty wobec v8, TK06).
 **Lekcja:** ten sam mechanizm co 75 martwych tokenów w v8: etap uczenia dopuszcza połączenia, których kodowanie nie zrobi. Bramka „0 nieosiągalnych” złapała to od razu.
 
 ### N14. Inne rejestry polszczyzny (literatura, urzędowy, rozmowy)

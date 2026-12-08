@@ -11,6 +11,8 @@ format: "nasz przypadek -> reguła; teza na ławie; mini-sprawdzenie; zadanie; s
 
 # TK04 — Cyfry, NFD, tokeny specjalne, llama.cpp
 
+> **Erraty po recenzji (8.12.2026):** „+2,9%” to wynik na naszym dev; obok podajemy wynik z cudzego, zamrożonego testu. „v9” bez hasha oznacza rodzinę przepisów (cięcie cyfr jest w obu takie samo); przy liczbach podajemy hash: `7cede60c` albo `1136fd93` (PR #37). Lista zmian: [README kursu](../README.md).
+
 **Po co ta lekcja:** to są pytania, na których zagina się najwięcej osób na sali, bo dotyczą szczegółów: jak tniemy liczby, co z polskimi znakami z PDF-a, czemu `<tool_call>` nie jest jednym tokenem i czy v9 w ogóle uruchomi się w llama.cpp.
 
 ## 📖 Porcja 1 — trzy sposoby na liczby
@@ -27,11 +29,11 @@ Grupy od prawej wyrównują rzędy wielkości: tysiące zawsze w osobnym tokenie
 
 **Dowód:** Singh i Strouse 2024 (*Tokenization counts*): wymuszenie cięcia od prawej (przecinkami co 3 cyfry) poprawiło arytmetykę GPT-3.5 i GPT-4; autorzy pokazują, że to efekt wyrównania tokenów składników i wyniku. Memo Ani wskazuje pojedyncze cyfry jako najlepsze dla arytmetyki przy ~1,45B. **Obie strony mają argument; na naszym modelu to niezmierzone.**
 
-**Kompresja (zmierzone, matematyka FineMath, dev):** v9 4,064 B/token, v8 3,894, tok64k 3,848. Cyfry od prawej dają +5,6% wobec pojedynczych.
+**Kompresja (zmierzone, matematyka FineMath, dev v2):** v9 (`7cede60c`) 4,064 B/token, v8 3,894, tok64k 3,848. Cyfry od prawej dają +5,6% wobec pojedynczych.
 
 ✅ Sprawdzenie: dlaczego v8 (od lewej) jest gorszy dla arytmetyki niż v9 (od prawej), choć oba tną po 3?
 
-## 📖 Porcja 1b — superwordy przez liczby: +3% bez łamania reguły (przypadek z 7.12 wieczorem)
+## 📖 Porcja 1b — superwordy przez liczby: +2,9% na naszym dev bez łamania reguły (przypadek z 7.12 wieczorem)
 
 > Pliki `v9-xd3b` (v9.1, 64K i 128K) opublikujemy w `slayerlabs/tokenizer` po 10.12.2026; do tego czasu liczby w tej porcji są do sprawdzenia tylko w naszych pomiarach.
 
@@ -39,12 +41,14 @@ Olek w pOnczku pozwolił superwordom łączyć słowa także przez cyfry (`HTTP 
 
 | krok | średnia 6 domen | cięcie od prawej | martwe | co poszło nie tak |
 |---|---:|---:|---:|---|
-| baza v9 | 4,673 | 100% | 0 | — |
+| baza v9 (PR #37, `1136fd93`) | 4,673 | 100% | 0 | — |
 | `v9-xd` (przepis Olka) | 4,831 (+3,4%) | **19%** | 0 | uczy się całych liczb: `1234567` → `12345|67` |
 | `v9-xd3` (łączenie tylko przez liczby do 3 cyfr po niecyfrze) | 4,813 | 100% | **283** | tokeny typu `1,` `0x` zaczynają się od cyfry, a regex nigdy nie zaczyna od niej kawałka, więc nie powstaną samodzielnie |
 | **`v9-xd3b`** (jak wyżej + bez superwordów od cyfry) | **4,810 (+2,9%)** | **100%** | **0** | — |
 
-Testy końcowe (raz): matematyka +8,4%, czat PL +2,9%, czat EN +3,1%, sesje agentów +2,0%. Kod 99,7% v8.
+**+2,9% to wynik na naszym dev** (dev v2, wobec PR #37 `1136fd93`). Na cudzym, zamrożonym teście (KLEJ PL + WikiText, HumanEval, MBPP, GSM8K, BFCL; średnia 10 domen, B/token): v9.1-64K **4,62**, pOnczek v2 4,58, tok64k 4,34. Przewaga nad pOnczkiem v2 spada z 1,89% na dev do 0,4–0,8% na cudzym teście (przewaga domowa, TK05).
+
+Testy „końcowe” (matematyka +8,4%, czat PL +2,9%, czat EN +3,1%, sesje agentów +2,0%; kod 99,7% v8) użyliśmy już wcześniej dla v9 (`7cede60c`), więc nie są to testy końcowe, tylko dev (errata w TK05).
 
 **Morał do sali:** dobra dźwignia to rzadko „przepis kolegi wprost”. Najpierw nazwij koszt (tu: arytmetyka), zapisz warunek, a potem szukaj wersji, która bierze zysk bez kosztu. Martwe tokeny to ten sam błąd co w v8: uczenie dopuszcza połączenia, których kodowanie nie zrobi.
 
@@ -99,4 +103,4 @@ Przewidź, a potem sprawdź skryptem z TK01: jak v8, v9 i tok64k potną „12345
 2. „Tekst z PDF-a na Macu: co się stanie w waszym modelu?”
 3. „Pokażcie, że v9 działa w llama.cpp.”
 
-> 🔑 (1) Kompresja +5,6% na matematyce i argument z arytmetyki od prawej (Singh i Strouse 2024); na naszym modelu niezmierzone, sprawdzamy w przesiewie 150M. (2) NFD tnie się na ~1,09× tokenów, tak samo w każdym programie, bo tokenizer zna oba zapisy; normalizacji w pliku nie dajemy, bo llama.cpp jej nie stosuje. (3) Łatka z typem pretokenizacji w paczce i test zgodności HF vs llama.cpp: 422/422 token w token.
+> 🔑 (1) Kompresja +5,6% na matematyce (v9 `7cede60c` vs tok64k) i argument z arytmetyki od prawej (Singh i Strouse 2024); na naszym modelu niezmierzone, sprawdzamy w przesiewie 150M. (2) NFD tnie się na ~1,09× tokenów, tak samo w każdym programie, bo tokenizer zna oba zapisy; normalizacji w pliku nie dajemy, bo llama.cpp jej nie stosuje. (3) Łatka z typem pretokenizacji w paczce i test zgodności HF vs llama.cpp: 422/422 token w token.

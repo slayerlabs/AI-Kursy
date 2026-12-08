@@ -1,5 +1,7 @@
 # Jak inni mierzą tokenizery (i co z tego dla nas) — 8.12.2026
 
+> **Errata po recenzji (8.12.2026):** sekcja 3 („Co to znaczy dla nas”) była wybiórcza. Usunęliśmy twierdzenia, że nasze dwie decyzje to „dokładnie miary, które przewidują MBPP” i że Rényi to „niezależny argument” za v9.1. Przy każdej liczbie Rényi podajemy α i zestaw. Lista zmian: [README kursu](README.md).
+
 Pytanie Arka (00:33Z): czy tokenizer da się jeszcze ulepszyć, może inną domeną, i jak benchmarkują inni, zwłaszcza w rywalizacjach.
 
 ## 1. Zestawy i rankingi
@@ -29,10 +31,11 @@ To ta sama logika co nasza: dev vs test końcowy, warunek „każda domena ≥ 9
 - **Szum ziaren 1,27B:** sąsiednie tokenizery w rankingu różnią się zwykle mniej niż jedno SD ziarna. Miary wewnętrzne służą do **odsiewu, nie do wyboru** między bliskimi kandydatami.
 - Fragmentacja identyfikatorów w kodzie koreluje z gorszym BPB (+0,53–0,57).
 
-**Co to znaczy dla nas:**
-1. v9.1 (`v9-xd3b`) podniósł Rényi z 0,468 do 0,509 (+9%). Według TokEval to najlepszy znany prognostyk niższego BPB, więc mamy niezależny argument, że +3% kompresji nie jest „pustą” kompresją.
-2. Nasze dwie decyzje strukturalne (cyfry po 3 od prawej, czyste nowe linie) to **dokładnie dwie miary**, które w TokEval przewidują zadania (kod, MBPP).
-3. Nasz wynik 30M jest zgodny z ich tezą: tok64k ma najlepszą kompresję PL i najgorszy BPB PL.
+**Co to znaczy dla nas (poprawione 8.12 po recenzji):**
+1. **Dopasowanie do AST mamy gorsze niż v8.** To miara, która w TokEval przewiduje MBPP. W naszym pomiarze (sekcja 5): v9 (`1136fd93`) 0,442, v9.1 0,425, v8 0,516. To nasze słabe miejsce. Wcześniej pisaliśmy, że nasze dwie decyzje strukturalne (cyfry po 3 od prawej, czyste nowe linie) to „dokładnie dwie miary, które przewidują zadania”; to było wybiórcze. Cyfry od prawej mamy najlepsze (F1 = 1,00), ale przewidują one BPB kodu, nie MBPP.
+2. **Rényi nie jest u nas niezależnym argumentem.** v9.1 podniósł Rényi z 0,468 do 0,509 (α = 2,5, nasz dev v2, skrypt wyboru wariantu). Wcześniej nazwaliśmy to niezależnym argumentem, że +3% kompresji nie jest „pustą” kompresją; wycofujemy to. Na naszych danych Rényi przewidział odwrotnie: tok64k ma Rényi wyższy niż v8 (0,615 vs 0,497; α = 2, TokEval na danych z sekcji 5), a w przesiewie 30M najgorszy BPB na PL.
+3. **TokEval sam zaleca miary wewnętrzne do odsiewu**, nie do wyboru między bliskimi kandydatami. v8, v9 i v9.1 to bliscy kandydaci.
+4. Wynik 30M (tok64k: najlepsza kompresja PL, najgorszy BPB PL) jest zgodny z tezą „kompresja ≠ jakość”, ale zakłócony: tok64k różni się od reszty naraz korpusem, cyframi, regexem i superwordami.
 
 ## 4. Propozycje (w kolejności; wszystko lokalnie, 0 USD, nic nie publikujemy)
 
@@ -45,10 +48,10 @@ To ta sama logika co nasza: dev vs test końcowy, warunek „każda domena ≥ 9
 
 Dane: walidacja TOK-AB PL/EN (po 2,5 MB) + wbudowany zbiór matematyczny TokEval + ~600 plików kodu z naszej walidacji (14 języków).
 
-| | B/tok PL | B/tok EN | Rényi | cyfry F1 | AST pełne | frag. ident. | wcięcia ρ | nieosiągalne |
+| | B/tok PL | B/tok EN | Rényi (α = 2) | cyfry F1 | AST pełne | frag. ident. | wcięcia ρ | nieosiągalne |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | v8 | 4,94 | 5,05 | 0,497 | 0,64 | **0,516** | 0,458 | 0,163 | 75 |
-| v9 | 5,26 | 5,41 | 0,635 | **1,00** | 0,442 | 0,432 | 0,316 | 0 |
+| v9 (`1136fd93`) | 5,26 | 5,41 | 0,635 | **1,00** | 0,442 | 0,432 | 0,316 | 0 |
 | v9.1-64K | 5,33 | 5,47 | 0,661 | **1,00** | 0,425 | 0,431 | 0,316 | 0 |
 | v9.1-128K | 6,12 | 6,05 | 0,620 | **1,00** | 0,379 | **0,396** | **0,324** | 0 |
 | tok64k | 5,30 | 5,15 | 0,615 | 0,48 | 0,438 | 0,435 | 0,324 | 0 |
@@ -56,5 +59,5 @@ Dane: walidacja TOK-AB PL/EN (po 2,5 MB) + wbudowany zbiór matematyczny TokEval
 
 - Testy zdrowia niezależnie potwierdzają nasze liczby martwych tokenów (v8 73+2, pOnczek 83, nasze 0).
 - Mocne strony v9: cyfry (jedyne F1 = 1,00), wcięcia (2× v8), identyfikatory.
-- **Znane ryzyko:** niższe dopasowanie do granic AST niż v8 (superwordy w linii sklejają elementy składni). W TokEval ta miara przewidywała MBPP. Rozstrzygnie przesiew 150M (IndentationError, MBPP).
+- **Znane ryzyko:** niższe dopasowanie do granic AST niż v8 (v9 `1136fd93` 0,442, v9.1 0,425 vs v8 0,516; superwordy w linii sklejają elementy składni). W TokEval ta miara przewidywała MBPP. Rozstrzygnie przesiew 150M (IndentationError, MBPP).
 - Uwaga do narzędzia: test zdrowia C6 („cyfry”) łączy liczby różnej długości w jedną entropię, więc ostrzega każdy tokenizer; właściwa jest miara `three_digit_boundary_alignment`.

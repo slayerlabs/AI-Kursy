@@ -72,4 +72,4 @@ Uruchom porównanie na własnym zdaniu (zmień tekst w skrypcie z porcji 1). Prz
 1. „Qwen ma słownik 152K, wasz 64K. Czemu wasz miałby być lepszy?”
 2. „To tylko liczenie tokenów, każdy to umie.”
 
-> 🔑 Klucz: (1) na polskim Qwen3 ma 2,92 B/token (bench2 Ani), v9 4,77; większy słownik nie pomoże, jeśli jest „zużyty” na inne języki; na sesjach agentów kolegi v9 3,92 znaku/token vs Qwen3 3,24. (2) Mierzymy więcej: martwe tokeny (v8: 75, v9: 0), równomierność rozkładu (Rényi), rozłączność danych testowych (skan 13-gramów), a jakość rozstrzygamy na modelu (przesiew z kartą przed liczbami).
+> 🔑 Klucz: (1) **bajty na token** na polskim (bench2 Ani): Qwen3 2,92, v9 4,77; większy słownik nie pomoże, jeśli jest „zużyty” na inne języki. Osobno, w innej jednostce: **znaki na token** na sesjach agentów kolegi: v9 3,92 vs Qwen3 3,24 (tych liczb nie porównuj z bajtami na token). (2) Mierzymy więcej: martwe tokeny (v8: 75, v9: 0), równomierność rozkładu (Rényi), rozłączność danych testowych (skan 13-gramów), a jakość rozstrzygamy na modelu (przesiew z kartą przed liczbami).

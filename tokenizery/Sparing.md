@@ -34,7 +34,7 @@ Po co? Uczciwość wobec cudzej pracy i nasz wkład.
 
 **4. „Wybraliście wariant, który wygrał na teście. To dopasowanie.”**
 Po co? Wiarygodność wyniku.
-> 🔑 Kryterium zapisane przed liczbami (skrypt wyboru wariantu: średnia geometryczna domen, 0 martwych, kod ≥ 98% v8, PL ≥ v9, żadna domena < 99% v9). Wybór na dev, testy końcowe (bench2, sesje kolegi, odłożone dane Arka) **raz**, dla zwycięzcy. Uczciwie: bench2 dla dwóch pierwszych wariantów v9 widzieliśmy przed kryterium i mówimy to.
+> 🔑 Kryterium zapisane przed liczbami (skrypt wyboru wariantu: średnia geometryczna domen, 0 martwych, kod ≥ 98% v8, PL ≥ v9, żadna domena < 99% v9). Wybór na dev. Uczciwie: bench2 dla dwóch pierwszych wariantów v9 widzieliśmy przed kryterium, a bench2 i „testy końcowe” uruchamialiśmy dla kolejnych zwycięzców (v9, potem v9-xd3b), więc stały się dev. Od 8.12 test końcowy to zamrożony cudzy zestaw (KLEJ PL + WikiText, HumanEval, MBPP, GSM8K, BFCL) z sumami kontrolnymi, używany raz, a „≥ v9” ma próg max(połowa przedziału bootstrap, 0,5%) zamiast zera (TK05).
 
 **5. „Skąd wiecie, że tekstów testowych nie było w korpusie tokenizera?”**
 Po co? Bez tego każda liczba jest podejrzana.
@@ -42,11 +42,11 @@ Po co? Bez tego każda liczba jest podejrzana.
 
 **6. „Kompresja to nie jakość. Skąd wiecie, że model będzie lepszy?”**
 Po co? To jest właściwe pytanie, a nie przeszkoda.
-> 🔑 **Nie wiemy jeszcze.** Dlatego przesiew: ten sam tekst w bajtach (11,77 GB) dla wszystkich ramion, BPB na tych samych bajtach walidacji, 3 ziarna, reguły decyzji przed liczbami (karta TOK-AB-01). Literatura daje kierunek: SuperBPE (superwordy) +4,0 pp na 30 zadaniach przy 8B. Ale to ich model, nie nasz.
+> 🔑 **Nie wiemy.** Dlatego przesiew: ten sam tekst w bajtach (11,77 GB) dla wszystkich ramion, BPB na tych samych bajtach walidacji, 3 ziarna, reguły decyzji przed liczbami (karta TOK-AB-01). Wynik 30M po korekcie (Holm): broni się tylko „tok64k gorszy na PL”; v9.1 vs v8 nierozstrzygnięte, więc wybór v9.1 opiera się na kompresji, nie na modelu (TK06). Literatura daje kierunek: SuperBPE (superwordy) +4,0 pp na 30 zadaniach przy 8B; Schmidt i in. 2024 (64 modele): mniej tokenów ≠ lepszy model. Ale to ich modele, nie nasz.
 
 **7. „Różnica 4,78 vs 4,72 to szum.”**
 Po co? Rozumienie, co jest szumem, a co nie.
-> 🔑 Kompresja jest **deterministyczna**: ten sam plik i ten sam tokenizer dają zawsze tę samą liczbę, więc to nie szum, tylko mała różnica. Pytanie brzmi raczej „czy 1% kompresji ma znaczenie dla modelu”, i na to odpowiada przesiew, gdzie szum jest (ziarna). Dlatego przy dźwigniach ≤ 0,4% uznaliśmy, że metoda przy 64K jest wyciśnięta.
+> 🔑 Kompresja jest deterministyczna **dla stałego pliku**: ten sam plik i ten sam tokenizer dają zawsze tę samą liczbę. Ale dev to próbka (np. FLORES), a inna próbka da inną liczbę. Bootstrap na dev v2 (bloki po 100 linii, 2000 prób) daje przedziały ±0,05–0,5%, więc różnice < ~0,3% są nierozstrzygnięte (np. v8 vs v9.1 na kodzie +0,28% [−0,06; +0,61]). Jeszcze większą niepewność daje źródło danych (przewaga domowa): pOnczek v2 vs v9.1 na naszym dev −1,89%, na cudzym teście tylko −0,4…−0,8%. Dlatego próg: max(połowa przedziału bootstrap, 0,5%), a wynik sprawdzamy na zamrożonym cudzym teście.
 
 ---
 
@@ -66,7 +66,7 @@ Po co? Matematyka w modelu.
 
 **10b. „pOnczek ma superwordy przez cyfry (`2026-`, `HTTP 200`) i lepiej kompresuje sesje agentów. Czemu wy nie?”**
 Po co? Każda dźwignia ma koszt gdzie indziej.
-> 🔑 Sprawdzone (1 800 losowych liczb 4–12 cyfr): cięcie zgodne z „po 3 od prawej” ma v9 w **100%**, pOnczek w **19%** (`3201` → `32|01`), v8 w 32%. Wzięliśmy jego pomysł i zrobiliśmy wersję z warunkiem: superwordy przez liczby do 3 cyfr, dłuższe zawsze po 3 od prawej (`v9-xd3b`): **+2,9% średnio, sesje agentów +2%, R2L 100%, 0 martwych tokenów**. Jego wersja wprost dawała +3,4%, ale R2L 19%.
+> 🔑 Sprawdzone (1 800 losowych liczb 4–12 cyfr): cięcie zgodne z „po 3 od prawej” ma v9 w **100%**, pOnczek w **19%** (`3201` → `32|01`), v8 w 32%. Wzięliśmy jego pomysł i zrobiliśmy wersję z warunkiem: superwordy przez liczby do 3 cyfr, dłuższe zawsze po 3 od prawej (`v9-xd3b`): **+2,9% średnio na naszym dev, sesje agentów +2%, R2L 100%, 0 martwych tokenów**. Na cudzym, zamrożonym teście (średnia 10 domen): v9.1 4,62 vs pOnczek v2 4,58 vs tok64k 4,34 B/token. Jego wersja wprost dawała na naszym dev +3,4%, ale R2L 19%.
 
 **10c. „Czyli przepis kolegi był lepszy o 0,5 punktu. Czemu go nie bierzecie?”**
 Po co? Reguła sprzed liczb wobec wyniku.
@@ -98,4 +98,4 @@ Po co? Gotowość na wynik, który nie potwierdza tezy.
 
 **16. „Czy nie lepiej po prostu trenować tokenizer na danych agentowych, skoro agent czyta głównie JSON?”**
 Po co? Odpowiedź na POC kolegi.
-> 🔑 Zmierzone na jego danych (`test_ood`, ten sam formater, kontrola v6 = jego liczby): v9-64K 3,92 znaku/token, jego „tylko trajektorie” 3,27, Qwen3 3,24. Mieszany korpus z ~15% agenta daje więcej niż sam agent, bez kary +32% na polskim. Zastrzeżenie: jego tokenizer ma 32K, nasz 64K.
+> 🔑 Zmierzone na jego danych (`test_ood`, ten sam formater, kontrola v6 = jego liczby), w **znakach na token** (nie w bajtach): v9-64K 3,92, jego „tylko trajektorie” 3,27, Qwen3 3,24. Mieszany korpus z ~15% agenta daje więcej niż sam agent, bez kary +32% na polskim. Zastrzeżenie: jego tokenizer ma 32K, nasz 64K.
