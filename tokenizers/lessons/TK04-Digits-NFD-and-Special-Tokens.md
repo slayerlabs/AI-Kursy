@@ -31,6 +31,30 @@ Right-to-left groups align orders of magnitude: thousands always land in a separ
 
 Check: how does each tokenizer group the addends? Which training ablation and arithmetic evaluation would test whether this affects accuracy?
 
+## Prediction lab
+
+A product ID gains one leading digit. Which existing groups can be reused? Explore this on paper or with the Python snippet. It models only the digit-grouping step. Each group in these examples has distinct characters so you can track its original boundaries.
+
+```python
+def groups(text, from_right):
+    ordered = text[::-1] if from_right else text
+    parts = [ordered[i:i + 3] for i in range(0, len(ordered), 3)]
+    return [part[::-1] for part in reversed(parts)] if from_right else parts
+
+for from_right in (False, True):
+    for text in ("123456", "9123456"):
+        print(text, groups(text, from_right))
+```
+
+**Changed condition.** Start again at `123456`, this time appending `7`. Before running the edit, predict how many of the two original groups survive intact in each direction. Explain where the first boundary that moves will be. Would that observation alone justify changing a model used for arithmetic?
+
+<details>
+<summary>Reveal after recording your prediction</summary>
+
+Grouping from the left gives `123|456|7` and preserves both original groups. Grouping from the right gives `1|234|567` and preserves neither. In the exploration, prepending a digit reversed which direction preserved the groups. The decisive detail was which end stayed fixed. To test arithmetic performance, compare matched training runs and score actual arithmetic answers. Now try adding three digits at either end. Does your explanation predict that case too?
+
+</details>
+
 ## Portion 1b — Superwords Across Numbers: +3% Without Breaking the Rule (the Case from the Evening of Dec 7)
 
 > The `v9-xd3b` files (v9.1, 64K and 128K) will be published under `slayerlabs/tokenizer` after Dec 10, 2026; until then, the numbers in this portion can only be verified against our internal test measurements.
