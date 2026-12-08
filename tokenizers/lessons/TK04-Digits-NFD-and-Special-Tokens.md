@@ -44,7 +44,7 @@ Olek allowed superwords in pOnczek to merge words across digits as well (`HTTP 2
 | `v9-xd3` (merging only across up to 3 digits following a non-digit) | 4.813 | 100% | **283** | tokens such as `1,` or `0x` start with a digit, but the regex never starts a chunk with a digit, so they can never be produced independently |
 | **`v9-xd3b`** (as above + excluding superwords starting with a digit) | **4.810 (+2.9%)** | **100%** | **0** | — |
 
-Note that TK05 reports v9 at 4.660 whereas PR37 records v9-math8-pl30 at 4.673 (with hash `7cede60c` intended solely for sanity-screening); these evaluations should not be treated as identical. Furthermore, the +2.9% improvement is an internal in-house measurement, contrasting with pOnczek's reported 3.4% on its home distribution and 0.4% on external evaluation suites.
+Note that the "v9 base" here (4.673) is PR #37, `1136fd93` (`v9-math8-pl30`). TK05's v9 row (4.660 on dev v2) is a different tokenizer: `7cede60c` (`v9-cleanl16d3`, the v9 arm of the 30M screen). The two numbers must not be treated as one artifact. Furthermore, the +2.9% improvement is an internal in-house measurement, contrasting with pOnczek's reported 3.4% on its home distribution and 0.4% on external evaluation suites.
 
 Final evaluations (run once): mathematics +8.4%, Polish chat +2.9%, English chat +3.1%, agent sessions +2.0%. Code 99.7% of v8.
 

@@ -29,7 +29,7 @@ This formulation penalizes domain degradation symmetrically across relative scal
 | **v9** | 5.252 | 5.552 | 3.652 | 4.921 | 4.064 | 4.806 | 4.660 |
 | tok64k | 5.379 | 5.284 | 3.664 | 4.758 | 3.848 | 4.663 | 4.552 |
 
-*(Note on artifact traceability: the evaluation score of 4.660 B/token for v9 on this specific dev suite differs from the 4.673 B/token reported for PR37 `v9-math8-pl30`; git hash `7cede60c` was used strictly as an interim screening checkpoint and must not be treated as identical to final PR37 artifacts. Although tokenization on static files is deterministic, document sampling uncertainty remains across corpus draws; applying a zero-margin threshold $\text{PL} \ge \text{v9}$ inherently favors the incumbent baseline, so candidate selection must rely on paired document bootstrap confidence intervals and prespecified practical equivalence margins. In mathematical text, while bundled contrasts between v9 and tok64k showed a +5.6% difference on FineMath, isolating the contribution of numeric token merges requires single-digit ablation experiments; furthermore, separator-based inference studies such as Singh & Strouse cannot be taken as training-time evidence for digit-chunking orientation.)*
+*(Note on artifact traceability: the v9 row in this dev v2 table, 4.660 B/token, is `7cede60c` (`v9-cleanl16d3`), the same tokenizer as arm C (v9) of the 30M screen. The 4.673 B/token "v9" baseline in TK04, N13 and PR #37 is a different tokenizer: `1136fd93` (`v9-math8-pl30`). Do not treat the two numbers as one artifact. Although tokenization on static files is deterministic, document sampling uncertainty remains across corpus draws; applying a zero-margin threshold $\text{PL} \ge \text{v9}$ inherently favors the incumbent baseline, so candidate selection must rely on paired document bootstrap confidence intervals and prespecified practical equivalence margins. In mathematical text, while bundled contrasts between v9 and tok64k showed a +5.6% difference on FineMath, isolating the contribution of numeric token merges requires single-digit ablation experiments; furthermore, separator-based inference studies such as Singh & Strouse cannot be taken as training-time evidence for digit-chunking orientation.)*
 
 Mini-check: Why do we use the geometric mean instead of the arithmetic mean across domains?
 
@@ -37,11 +37,15 @@ Mini-check: Why do we use the geometric mean instead of the arithmetic mean acro
 
 | Record | What can be identified |
 |---|---|
-| Six-domain development table above | The row labelled v9 averages 4.660 UTF-8 bytes/token. |
-| N13 and PR #37 | The baseline is v9-math8-pl30, averaging 4.673 bytes/token. The course does not establish that its artifact and evaluation manifest match the 4.660 row. |
-| TOK-AB-01 | The v9 screen arm is identified by `7cede60c`. Keep that identifier scoped to the screen. |
-| Rényi efficiency | TK05 reports 0.478 and N11 reports 0.4779 for v9, compatible at the displayed precision. The TokEval table reports 0.635 for its v9 row. The separate 0.468 → 0.509 comparison lacks a common manifest tying it to either series. Compare values only within an identified evaluation. |
+| Six-domain development table above (dev v2) | The row labelled v9 is `7cede60c` (`v9-cleanl16d3`), averaging 4.660 UTF-8 bytes/token. |
+| N13, TK04 and PR #37 | The 4.673 bytes/token baseline labelled v9 is a different tokenizer: PR #37 = `1136fd93` (`v9-math8-pl30`). |
+| TOK-AB-01 | The v9 screen arm (arm C) is `7cede60c`, the same tokenizer as the 4.660 row. |
+| Rényi efficiency | Every value depends on α and the dataset, so always state both. 0.478 (Segment 2 below) and 0.4779 (N11) are α = 2.5 on our dev v1, for v9 = `7cede60c`. 0.468 → 0.509 is α = 2.5 on dev v2, where 0.509 is v9.1. The TokEval table values (for example 0.635 for v9, 0.615 for tok64k, 0.497 for v8) are α = 2 on TokEval data, where v9 = `1136fd93`. Compare values only within one α and one dataset. |
 | Agent sessions | The 3.92 vs 3.24 comparison counts characters per token. A Polish letter such as `ą` is one character and two UTF-8 bytes. |
+
+### How noisy is a compression difference?
+
+Tokenizing a fixed file is deterministic, but the choice of files is a sample. A block bootstrap on dev v2 (blocks of 100 lines, 2,000 resamples) gives within-sample intervals of ±0.05–0.5% on bytes/token, so differences below about 0.3% are unresolved: v8 vs v9.1 on code is +0.28% [−0.06; +0.61]. The larger uncertainty is the data source itself (home advantage). pOnczek v2 vs v9.1 is −1.89% [−2.02; −1.74] on our dev set, but only −0.4 to −0.8% on the external frozen set. A tight interval on one dataset does not tell you how the gap transfers to another.
 
 
 ## Segment 2 — intrinsic and structural diagnostics (compression can be engineered)
@@ -53,11 +57,11 @@ Compression gains can be artificially inflated by tailoring vocabulary merges to
 | **Round-trip integrity** (`decode(encode(x)) == x` byte-for-byte) | Character dropping / decoding corruption | PASS | PASS |
 | **Dead tokens** (token fails to reproduce itself via standard encode) | Wasted vocabulary capacity (TK02) | 75 | 0 |
 | **Domain worst-case ratio** ($\min_i [\text{domain}_i / \text{v8}_i]$) | Unbalanced gains sacrificing a single domain | 1.000 | 0.982 (code) |
-| **Rényi efficiency** ($\alpha = 2.5$) | Highly skewed token distributions (Zouhar et al., 2023) | 0.453 | 0.478 |
+| **Rényi efficiency** ($\alpha = 2.5$, dev v1) | Highly skewed token distributions (Zouhar et al., 2023) | 0.453 | 0.478 |
 | **Unused tokens on dev split** | Over-allocated vocabulary capacity | 26.9% | 26.0% |
 | Punctuation+`\n`, `\n`+indent, longest merge | Unsanitary cross-boundary merges (TK02) | 589 / 26 / 41 B | 0 / 0 / 32 B |
 
-Intrinsic metrics serve to screen out pathological merges, but they cannot replace downstream model evaluations when ranking closely matched candidates. For example, TokEval AST parse preservation scores degraded on v9 (0.442) and v9.1 (0.425) relative to v8 (0.516). Conversely, tok64k achieved a Rényi efficiency of 0.615 compared to 0.497 for v8, despite displaying worse Polish BPB performance. Never pool metric suites or sample sets indiscriminately. Furthermore, downstream code metrics such as MBPP execution, `IndentationError` rates, and Apertus benchmark figures found in internal memos remain unverified secondary evidence; structural indentation consistency is an operational heuristic, not conclusive proof that model task performance offsets an observed +0.32 B/token prompt overhead.
+Intrinsic metrics serve to screen out pathological merges, but they cannot replace downstream model evaluations when ranking closely matched candidates. For example, TokEval AST parse preservation scores degraded on v9 (0.442) and v9.1 (0.425) relative to v8 (0.516). Conversely, on TokEval (α = 2, TokEval data) tok64k achieved a Rényi efficiency of 0.615 compared to 0.497 for v8, despite displaying worse Polish BPB performance. Never pool metric suites or sample sets indiscriminately. Furthermore, downstream code metrics such as MBPP execution, `IndentationError` rates, and Apertus benchmark figures found in internal memos remain unverified secondary evidence; structural indentation consistency is an operational heuristic, not conclusive proof that model task performance offsets an observed +0.32 B/token prompt overhead.
 
 Architectural rule (2026-12-07): "We optimize for tokenizer structural competence across general workloads, independent of who runs the evaluation." In practice, candidate elimination is driven by **worst-case domain degradation**, not aggregate averages alone.
 

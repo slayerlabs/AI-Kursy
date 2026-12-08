@@ -46,7 +46,7 @@ Why? This is the fundamental research question, not an objection to brush aside.
 
 **7. "A difference between 4.78 and 4.72 is just random noise."**
 Why? Understanding what constitutes stochastic variance versus systematic measurement.
-> **Answer.** A fixed tokenizer gives the same count every time on a fixed file. Another sample of documents can change the ranking. Resample paired document IDs, recompute total UTF-8 bytes divided by total tokens for each tokenizer, and report an interval for their difference. Set a practical tolerance before scoring. A zero-margin PL ≥ v9 gate favors the incumbent.
+> **Answer.** A fixed tokenizer gives the same count every time on a fixed file. Another sample of documents can change the ranking. Resample paired document IDs, recompute total UTF-8 bytes divided by total tokens for each tokenizer, and report an interval for their difference. Set a practical tolerance before scoring. A zero-margin PL ≥ v9 gate favors the incumbent. For scale: on dev v2 (blocks of 100 lines, 2,000 resamples) within-sample intervals are ±0.05–0.5%, so differences below about 0.3% are unresolved (v8 vs v9.1 on code: +0.28% [−0.06; +0.61]). The bigger uncertainty is the data source: pOnczek v2 vs v9.1 is −1.89% [−2.02; −1.74] on our dev set but only −0.4 to −0.8% on the external frozen set (home advantage). See TK05.
 
 ---
 
