@@ -62,6 +62,23 @@ Important methodological caveats apply to these screening results:
 - **Confounded Ablation:** Candidate v9.1 bundles multiple modifications simultaneously (including `math8`, `pl30`, and `xd3b`). Because these variables were not varied independently via single-toggle ablations, the effect of numeric superwords cannot be isolated from these screening results.
 - **150M Scale Up Protocol:** While historical planning documents omitted v9 from downstream evaluations, the prospective protocol incorporates v7, v8, v9, and v9.1 trained across matched seeds and identical document streams, reporting paired uncertainties across all runs.
 
+### The same screen with multiplicity correction
+
+The table above applies the card's threshold rule to each comparison separately. Recomputed over all 15 runs (5 tokenizers × 3 seeds, identical bytes) with Welch 95% confidence intervals and Holm correction over the 8 comparisons against v8:
+
+| BPB vs. v8 | PL: difference [95% CI] | PL: p_Holm | EN: difference [95% CI] | EN: p_Holm |
+|---|---:|---:|---:|---:|
+| v9.1 (`1088a860`) | −0.11% [−0.51; +0.29] | 1.00 | −0.59% [−1.07; −0.11] | 0.16 |
+| v9 (`7cede60c`) | +0.16% [−0.30; +0.63] | 1.00 | −0.38% [−0.92; +0.15] | 0.48 |
+| v7 | +0.10% [−0.32; +0.52] | 1.00 | −0.94% [−1.49; −0.39] | 0.12 |
+| tok64k | **+1.24% [+0.84; +1.64]** | **0.01** | +0.03% [−0.44; +0.50] | 1.00 |
+
+Only one finding survives the correction: **tok64k is worse than v8 on Polish**. Every other difference, including the EN "wins" of v9.1 and v7, is inconclusive at this scale.
+
+![30M screen: BPB difference vs. v8 with Holm-adjusted p-values](../img/screen-30m-holm.png)
+
+*Chart (labels in Polish). Each row is one tokenizer and language (PL or EN). The horizontal axis is the BPB difference against v8 in percent; lower is better. Dots are mean differences over 3 seeds and whiskers are Welch 95% confidence intervals. The grey band marks the card's ±0.5% threshold. Grey markers are inconclusive after Holm correction ("nierozstrzygnięte"); the single red marker (tok64k, PL) is the only significant result ("gorszy, broni się": worse, and the result holds). The asterisk marks v9.1 as added after the screen started, so its result is exploratory. The footer gives training steps at equal bytes: v8 82,310 and v9.1 77,840 (−5.4%).*
+
 Key Takeaways:
 1. **Compression $\neq$ Generalization Quality.** While tok64k posted the strongest Polish text compression on the development corpus, the resulting model exhibited the **worst** Polish BPB (+1.24% regression). A vocabulary that packs bytes more densely does not necessarily construct an inductive bias that is easier for a language model to optimize.
 2. **Equal bytes do not mean equal compute.** A tokenizer that compresses better takes fewer steps on the same text (v9 takes 8.6% fewer steps than v7). A tie in BPB with fewer steps is therefore a compute win. That is why the card includes an auxiliary metric: BPB at matched FLOPs.
@@ -107,4 +124,4 @@ Calculate the cost per byte yourself using the formula for a 3.5B model (d = 307
 3. "Why 128K for the 1B model if it incurs a cost penalty?"
 4. "Can the current Slayer1B serve as a speculative draft model for the new 4B?"
 
-> **Answer.** (1) Stage 1a is historical protocol intended to resolve PL and EN (BPB, 3 seeds, identical byte data) and is directly comparable 1:1 with the earlier A/B test; it does not resolve code, and we state that explicitly; 150M and ~1B runs are triggered only after a clear signal. Note that in the 30M screening, 65,536 × 384 = 25.2M embedding parameters account for the vast majority of the 32–39M total parameters, meaning small-scale results must distinguish the historical screening rule from broader architectural inference, and Lotz transfer findings (350M to 2.7B) do not validate this 30M scale. (2) Loss per token depends on how granularly the tokenizer segments text (your test: B achieves lower bits per token, but worse bits per byte); we compare BPB over identical raw bytes. (3) Because 1B is one member of a larger family: 1B pays ~4%, 4B gains ~3%, 11B gains ~6%, and speculative drafting as well as distillation require a shared tokenizer. (4) No: it uses the v6 32K tokenizer; a speculative draft model would have to be a new 1B model trained on the shared family tokenizer, for instance distilled from the 4B model.
+> **Answer.** (1) Stage 1a is historical protocol intended to resolve PL and EN (BPB, 3 seeds, identical byte data) and is directly comparable 1:1 with the earlier A/B test; it does not resolve code, and we state that explicitly; 150M and ~1B runs are triggered only after a clear signal. Note that in the 30M screening, 65,536 × 384 = 25.2M embedding parameters account for most of the 32–39M total parameters, meaning small-scale results must distinguish the historical screening rule from broader architectural inference, and Lotz transfer findings (350M to 2.7B) do not validate this 30M scale. (2) Loss per token depends on how granularly the tokenizer segments text (your test: B achieves lower bits per token, but worse bits per byte); we compare BPB over identical raw bytes. (3) Because 1B is one member of a larger family: 1B pays ~4%, 4B gains ~3%, 11B gains ~6%, and speculative drafting as well as distillation require a shared tokenizer. (4) No: it uses the v6 32K tokenizer; a speculative draft model would have to be a new 1B model trained on the shared family tokenizer, for instance distilled from the 4B model.
