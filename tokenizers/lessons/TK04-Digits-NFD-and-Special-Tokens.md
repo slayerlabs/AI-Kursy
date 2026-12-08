@@ -13,7 +13,7 @@ format: "our case -> rule; thesis on the table; mini-check; exercise; sparring; 
 
 **Why this lesson:** these are the questions that trip up the most people in the room because they hinge on fine details: how we split numbers, what happens with Polish characters from a PDF, why `<tool_call>` is not a single token, and whether v9 will even run in llama.cpp.
 
-## 📖 Portion 1 — Three Ways to Handle Numbers
+## Portion 1 — Three Ways to Handle Numbers
 
 The year "2026" from our sentence in TK01:
 
@@ -29,9 +29,9 @@ Right-to-left groups align orders of magnitude: thousands always land in a separ
 
 **Compression (measured, FineMath, dev):** v9 4.064 B/token, v8 3.894, tok64k 3.848. The FineMath +5.6% figure reflects the bundled v9 tokenizer contrast against tok64k rather than an isolated chunking study; isolating the impact of right-to-left digits requires a single-toggle ablation of v9 with single digits.
 
-✅ Check: how does each tokenizer group the addends? Which training ablation and arithmetic evaluation would test whether this affects accuracy?
+Check: how does each tokenizer group the addends? Which training ablation and arithmetic evaluation would test whether this affects accuracy?
 
-## 📖 Portion 1b — Superwords Across Numbers: +3% Without Breaking the Rule (the Case from the Evening of Dec 7)
+## Portion 1b — Superwords Across Numbers: +3% Without Breaking the Rule (the Case from the Evening of Dec 7)
 
 > The `v9-xd3b` files (v9.1, 64K and 128K) will be published under `slayerlabs/tokenizer` after Dec 10, 2026; until then, the numbers in this portion can only be verified against our internal test measurements.
 
@@ -52,9 +52,9 @@ Final evaluations (run once): mathematics +8.4%, Polish chat +2.9%, English chat
 
 **Second pitfall (`sw22k` variant, evening of Dec 7):** right-to-left chunking relies not only on the pre-tokenization regex, but also on ensuring that **all numbers from 000 to 999 exist in the vocabulary**. Allocating more vocabulary budget to superwords (22.5K instead of 16K) cannibalized capacity from Stage 1: 18 three-digit numbers failed to enter the dictionary, causing `663` to be segmented as `66|3` (R2L consistency dropped to 95.8%). Hence the CI build gate: exactly 1000/1000 three-digit numbers must be present as individual single tokens.
 
-✅ Check: why does `v9-xd` compress mathematics 8% better, yet we reject it anyway?
+Check: why does `v9-xd` compress mathematics 8% better, yet we reject it anyway?
 
-## 📖 Portion 2 — Polish Characters in Two Encodings (NFC vs. NFD)
+## Portion 2 — Polish Characters in Two Encodings (NFC vs. NFD)
 
 The Polish character "ą" can be represented either as a single precomposed code point (NFC) or as the base character "a" combined with a separate combining ogonek accent (NFD), a pattern frequently encountered when copying text from PDFs on macOS. To a byte-level tokenizer, these produce distinct byte sequences, resulting in different token sequences.
 
@@ -64,9 +64,9 @@ Two approaches:
 
 **Consequence for model pre-training:** leave some NFD in the data, otherwise those ~1.5k tokens will not be trained (they will become undertrained).
 
-✅ Check: why is "identical behavior across every program" more important than "fewest tokens in Hugging Face"?
+Check: why is "identical behavior across every program" more important than "fewest tokens in Hugging Face"?
 
-## 📖 Segment 3 — Special Tokens and Injections
+## Segment 3 — Special Tokens and Injections
 
 The chat template (ChatML) uses markers: `<|im_start|>`, `<|im_end|>`, `<|endoftext|>`. In our setup, these are **special tokens**: a single ID, never merged with adjacent text.
 
@@ -76,7 +76,7 @@ Why not make them special tokens and save tokens? Because **llama.cpp converts t
 
 This is a **deliberate trade-off**: a few extra tokens per call in exchange for a smaller attack surface (our architectural decision on special tokens).
 
-## 📖 Segment 4 — Will v9 Run in llama.cpp?
+## Segment 4 — Will v9 Run in llama.cpp?
 
 llama.cpp does not parse the regex from the `tokenizer.json` file. It relies on **hardcoded pretokenization types** (e.g., for Llama 3, Qwen) and selects the type by name during conversion. The new "clean lines" regex is not present there. Without a patch, llama.cpp will split text using a different regex than the one used during training, leading the model to make errors in places where the token boundaries diverge.
 
@@ -84,21 +84,21 @@ Ania provided a patch with the new type (`llamacpp/slayer-pretypes.patch`) and v
 
 A minor technical detail for the room: every byte-level vocabulary contains 13 byte tokens that can never appear in valid UTF-8 (C0, C1, F5–FF). These are "dead by definition", identically across v8, v9, and tok64k; do not confuse them with the 75 dead tokens in v8 (TK02).
 
-## 🔁 Hypothesis on the Bench
+## Hypothesis on the Bench
 
 **Hypothesis:** "Special tokens for `<tool_call>` are an obvious optimization."
 Challenge this.
 
-> 🔑 Key: Injections via untrusted text in llama.cpp (Qwen3 scored 12/34 in Ania's test); the compression gain is only a few tokens per call against ~43% of the prompt text consisting of tool definitions, making the relative savings small. Conclusion: reserve special tokens strictly for `<|...|>` patterns paired with pipeline filtering; treat Hermes tags as plain text. What would refute this: llama.cpp (and every runtime we deploy) ceasing to parse added tokens inside user text, or the pipeline filter proving fully reliable under red-team testing.
+> Key: Injections via untrusted text in llama.cpp (Qwen3 scored 12/34 in Ania's test); the compression gain is only a few tokens per call against ~43% of the prompt text consisting of tool definitions, making the relative savings small. Conclusion: reserve special tokens strictly for `<|...|>` patterns paired with pipeline filtering; treat Hermes tags as plain text. What would refute this: llama.cpp (and every runtime we deploy) ceasing to parse added tokens inside user text, or the pipeline filter proving fully reliable under red-team testing.
 
-## 🧪 Exercise
+## Exercise
 
 Predict first, then verify using the script from TK01: how will v8, v9, and tok64k tokenize "1234567"? (Expected: v8 `123|456|7`, v9 `1|234|567`, tok64k 7 single digits. Run it to verify!)
 
-## 🥊 Sparring
+## Sparring
 
 1. "Why not single digits like Qwen and Mistral?"
 2. "Text copied from a PDF on macOS: what happens in your model?"
 3. "Demonstrate that v9 functions in llama.cpp."
 
-> 🔑 (1) FineMath showed +5.6% compression, but this was bundled into v9 versus tok64k, so a v9 single-digit ablation is required to isolate the effect; furthermore, Singh & Strouse (2024) provide inference-time evidence with separators, not training evidence for chunk orientation. On our model this remains unmeasured; we test it in the 150M screen. (2) NFD text tokenizes into ~1.09× tokens, behaving identically across every program because the tokenizer is trained on both representations; we do not bake normalization into the configuration file because llama.cpp does not apply it. (3) The pretokenization type patch included in the repository package, verified by the HF vs. llama.cpp equivalence test: 422/422 token-for-token matches.
+> **Answer.** (1) FineMath showed +5.6% compression, but this was bundled into v9 versus tok64k, so a v9 single-digit ablation is required to isolate the effect; furthermore, Singh & Strouse (2024) provide inference-time evidence with separators, not training evidence for chunk orientation. On our model this remains unmeasured; we test it in the 150M screen. (2) NFD text tokenizes into ~1.09× tokens, behaving identically across every program because the tokenizer is trained on both representations; we do not bake normalization into the configuration file because llama.cpp does not apply it. (3) The pretokenization type patch included in the repository package, verified by the HF vs. llama.cpp equivalence test: 422/422 token-for-token matches.

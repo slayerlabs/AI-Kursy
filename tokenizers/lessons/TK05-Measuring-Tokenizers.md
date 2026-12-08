@@ -13,7 +13,7 @@ format: "our case -> rule; thesis on the table; mini-check; exercise; sparring; 
 
 **Why this lesson matters:** every metric reported in TK01–TK04 is only as credible as the evaluation methodology behind it. The most common pushback in peer reviews is: "you overfit to your benchmark." This lesson documents our measurement framework: what we measure, on which corpora, in what sequence, and how we handle empirical discrepancies when predictions fail.
 
-## 📖 Segment 1 — primary metric: bytes per token
+## Segment 1 — primary metric: bytes per token
 
 **B/token** = total UTF-8 bytes of text / total token count (excluding the initial BOS token). A higher value indicates fewer tokens needed to encode the same raw text.
 
@@ -31,7 +31,7 @@ This formulation penalizes domain degradation symmetrically across relative scal
 
 *(Note on artifact traceability: the evaluation score of 4.660 B/token for v9 on this specific dev suite differs from the 4.673 B/token reported for PR37 `v9-math8-pl30`; git hash `7cede60c` was used strictly as an interim screening checkpoint and must not be treated as identical to final PR37 artifacts. Although tokenization on static files is deterministic, document sampling uncertainty remains across corpus draws; applying a zero-margin threshold $\text{PL} \ge \text{v9}$ inherently favors the incumbent baseline, so candidate selection must rely on paired document bootstrap confidence intervals and prespecified practical equivalence margins. In mathematical text, while bundled contrasts between v9 and tok64k showed a +5.6% difference on FineMath, isolating the contribution of numeric token merges requires single-digit ablation experiments; furthermore, separator-based inference studies such as Singh & Strouse cannot be taken as training-time evidence for digit-chunking orientation.)*
 
-✅ Mini-check: Why do we use the geometric mean instead of the arithmetic mean across domains?
+Mini-check: Why do we use the geometric mean instead of the arithmetic mean across domains?
 
 ### Reading the measurement records
 
@@ -44,7 +44,7 @@ This formulation penalizes domain degradation symmetrically across relative scal
 | Agent sessions | The 3.92 vs 3.24 comparison counts characters per token. A Polish letter such as `ą` is one character and two UTF-8 bytes. |
 
 
-## 📖 Segment 2 — intrinsic and structural diagnostics (compression can be engineered)
+## Segment 2 — intrinsic and structural diagnostics (compression can be engineered)
 
 Compression gains can be artificially inflated by tailoring vocabulary merges to specific repetitive patterns at the expense of syntax boundaries and representation entropy. We track structural and distribution-level diagnostics alongside raw B/token:
 
@@ -61,7 +61,7 @@ Intrinsic metrics serve to screen out pathological merges, but they cannot repla
 
 Architectural rule (2026-12-07): "We optimize for tokenizer structural competence across general workloads, independent of who runs the evaluation." In practice, candidate elimination is driven by **worst-case domain degradation**, not aggregate averages alone.
 
-## 📖 Segment 3 — evaluation splits: development versus sealed test holdouts
+## Segment 3 — evaluation splits: development versus sealed test holdouts
 
 - **Dev suite** (active iteration and checkpoint screening): internal curated sets (FLORES PL/EN, `bench_agent`, 10 code languages) + mathematics (FineMath shard 40) + chat transcripts (WildChat shards 11–13).
 - **Originally designated holdouts:** bench2, external agent traces (test_ood), Arek’s held-out corpus, FineMath shard 50 and WildChat shard 10. Track exposure separately for each file and candidate.
@@ -74,7 +74,7 @@ If a candidate outranks the field on dev but deteriorates on sealed suites, the 
 
 Protocol mandate: Maintain an **independent, externally maintained test suite** that was neither collected, preprocessed, nor tuned by the tokenizer development team. Lock it with cryptographic checksums and evaluate it once on the designated production nominee.
 
-## 📖 Segment 4 — corpus leakage detection and overlap screening
+## Segment 4 — corpus leakage detection and overlap screening
 
 When evaluation texts leak into tokenizer pre-training corpora, the BPE merge tree memorizes exact subword sequences, producing artificially deflated token counts that fail to generalize to real-world inference.
 1. **File-level separation:** Verification that evaluation sets originate from distinct data shards not referenced in the pre-training manifests of v8, v9, or tok64k.
@@ -83,7 +83,7 @@ An example from today (model validation test, GitHub code): **229 of 1,436** seg
 
 **Instrument check:** before you compare your tokenizer with someone else's result, reproduce their number. On a colleague's sessions, our script yielded exactly their 2.89 and 3.08 for v6, confirming that rendering and calculation are identical.
 
-## 📖 Segment 5 — criteria before numbers and handling forecast misses
+## Segment 5 — criteria before numbers and handling forecast misses
 
 We wrote the selection criteria for v9 into the script **before** looking at the variant results: geometric mean; 0 dead tokens; code ≥ 98% of v8; PL ≥ v9 (note that an unyielding zero-margin PL ≥ v9 rule inherently favors the incumbent over close candidates, whereas a paired document bootstrap and a prespecified practical tolerance provide a more principled decision boundary); (dev2) no domain < 99% of v9. Thanks to this, "variant pl2 wins by 0.1%, but code is 97.96%" triggers an immediate **rejection**, not a debate.
 
@@ -93,21 +93,21 @@ Forecasts are also recorded before seeing numbers. Today three missed (superword
 
 **Example of "a gain on synthetic text that vanishes on real data" (07.12, 17:31Z):** ~10% of real Polish prompts lack diacritics, and v9 encodes them poorly (2.42 B/token). Variant `v9-bezogonkow` (8% of Polish documents additionally stripped of diacritics) yielded **+9.1% on FLORES-pl with diacritics removed**, but only **+0.5% on real diacritic-free prompts**. Conclusion: the weak prompt performance stems from a different root cause (short, colloquial texts containing typos and inline code snippets). Had we evaluated exclusively on synthetically stripped text, we would have declared a false victory. Furthermore, the variant failed the code threshold (97.9% of v8) and is rejected on those grounds as well.
 
-## 🔁 Hypothesis on trial
+## Hypothesis on trial
 
 **Hypothesis:** "It is sufficient to compare B/token on a single good evaluation set."
 Challenge this.
 
-> 🔑 Key: (1) A single set carries severe overfitting risk (selecting and evaluating on the identical data); (2) aggregate averages mask domain-specific regressions (e.g., v9 code −1.9%); (3) raw compression metrics cannot detect dead tokens, skewed allocation distributions, or data contamination; (4) without instrument checks, you cannot verify whether your pipeline measures the same underlying quantities as external benchmarks. Conclusion: separate dev sets from one-time final test splits, enforce minimum per-domain thresholds, practice vocabulary hygiene, verify strict split disjointness, and calibrate instrument controls.
+> Key: (1) A single set carries severe overfitting risk (selecting and evaluating on the identical data); (2) aggregate averages mask domain-specific regressions (e.g., v9 code −1.9%); (3) raw compression metrics cannot detect dead tokens, skewed allocation distributions, or data contamination; (4) without instrument checks, you cannot verify whether your pipeline measures the same underlying quantities as external benchmarks. Conclusion: separate dev sets from one-time final test splits, enforce minimum per-domain thresholds, practice vocabulary hygiene, verify strict split disjointness, and calibrate instrument controls.
 
-## 🧪 Exercise
+## Exercise
 
 Compare v9 with tok64k using the variant selection script on dev v2—before checking the output, predict which domain tok64k will win against v9 (hint: TK04).
 
-## 🥊 Sparring
+## Sparring
 
 1. "How did you verify that you are not evaluating on the tokenizer's training data?"
 2. "Why did you modify the dev set mid-stream (adding chat and math)?"
 3. "Your forecasts missed the mark. Why should we trust your conclusions?"
 
-> 🔑 (1) Enforced document-level file disjointness along with a 13-gram scanner reporting exact match counts (code dropped from 229 → 5 segments). (2) We added domains **prior** to building targeted variants for them (committed to the script and logged in the team journal with timestamps); existing domains and acceptance thresholds remained intact. (3) Precisely because of this rigor: forecasts and acceptance criteria are fixed before inspecting metrics, and all empirical outcomes—including unfavorable ones—are reported transparently. A falsified forecast revealed a genuine technical constraint (diminishing returns and saturation at 64K).
+> **Answer.** (1) Enforced document-level file disjointness along with a 13-gram scanner reporting exact match counts (code dropped from 229 → 5 segments). (2) We added domains **prior** to building targeted variants for them (committed to the script and logged in the team journal with timestamps); existing domains and acceptance thresholds remained intact. (3) Precisely because of this rigor: forecasts and acceptance criteria are fixed before inspecting metrics, and all empirical outcomes—including unfavorable ones—are reported transparently. A falsified forecast revealed a genuine technical constraint (diminishing returns and saturation at 64K).

@@ -8,3 +8,7 @@ This repository contains courses to be delivered interactively with a student. D
 2. Read the `AGENTS.md` file of the chosen course and follow its rules (one portion at a time, hidden answer key, sparring session at the end).
 3. Draw evidence exclusively from the lessons and `Sources.md` of the given course. If a metric or figure is missing, state: "I do not know how to measure this."
 4. Teach in English and define technical terms on first use (`Glossary.md`).
+
+## Repository language and style
+
+Use English for all authored content and file and directory names. Preserve original-language data and source excerpts when needed for accuracy or reproducibility, and explain them in English. Use text labels throughout and omit emoji.

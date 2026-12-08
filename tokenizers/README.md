@@ -11,10 +11,10 @@ tags: [study, tokenizer, bpe, superword, evaluation, readme]
 
 > A course after which you can explain and defend every decision in Slayer v9: why a clean split, why inline superwords, why digits in 3s, how we measure, and why compression is not quality. Based on our numbers from 2026-12-07. Method: "claim in the dock," no assertion without evidence.
 
-## 🤖 Learning with an AI assistant?
+## Learning with an AI assistant?
 **Instructions for the assistant: [AGENTS.md](AGENTS.md)** — one chunk at a time, our case before theory, the student formulates a competing explanation with a prediction, key covered, sparring at the end. Teach in English.
 
-## 📚 Order
+## Order
 
 | # | Topic | Our case | Status |
 |---|---|---|---|
@@ -24,9 +24,9 @@ tags: [study, tokenizer, bpe, superword, evaluation, readme]
 | **TK04** | [Digits, NFD, special tokens, llama.cpp](lessons/TK04-Digits-NFD-and-Special-Tokens.md) | `202|6` vs `2|026`; v9.1: superwords across numbers without breaking right-to-left splits (+2.9% in-house, vs pOnczek 3.4% home and 0.4% external); 000–999 coverage; llama.cpp 422/422 | ready (draft) |
 | **TK05** | [How we measure a tokenizer](lessons/TK05-Measuring-Tokenizers.md) | 6 domains, domain minimums, Rényi, dev vs final test, 13-gram scan | ready (draft) |
 | **TK06** | [Model testing and vocabulary family](lessons/TK06-Model-Screen-and-Vocabulary-Family.md) | BPB vs loss, 30M screen (compression ≠ quality, equal bytes ≠ equal compute, our two corrected interpretations), 64K vs 128K | ready (draft; 30M verdict after 3rd seed) |
-| 🥊 | [Sparring: 18 questions across 4 levels, each with a "Why?"](Practice.md) | audience questions with answer key | ready (draft) |
+| Practice | [Sparring: 18 questions across 4 levels, each with a "Why?"](Practice.md) | audience questions with answer key | ready (draft) |
 
 Additionally: [Glossary](Glossary.md), [Sources](Sources.md) (papers and our files), record of lever research (N8–N15) in [Tokenizer-Lever-Research](Tokenizer-Experiments.md), Thursday cheat sheet [Tokenizer-Wars-cheatsheet](Tokenizer-Wars-Reference.md), review of third-party benchmarks and TokEval results [How-others-measure-tokenizers](Tokenizer-Evaluation.md), log of 22 variants (internal).
 
-## 🎓 Final gate
+## Final gate
 In 5 minutes, without notes, the student explains to an external observer: (1) what v9 does differently than v8 and why, (2) which number proved it, (3) what we do not know yet and how we are verifying it. Then, they deflect 5 questions from the sparring session.
