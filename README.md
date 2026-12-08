@@ -22,8 +22,8 @@ Free courses on building small language models, based on **real work by the Slay
 
 ### Self-Paced
 1. Open the README of the chosen course and proceed in order (lessons are arranged so that each builds on the previous one).
-2. In each lesson, pause at **✅ check** and answer out loud or on paper **before** reading further.
-3. At **🔁 claim on trial**, try to challenge the hypothesis yourself first, only then reveal the **🔑 answer key**.
+2. In each lesson, pause at **check** and answer out loud or on paper **before** reading further.
+3. At **claim on trial**, try to challenge the hypothesis yourself first, only then reveal the **answer key**.
 4. At the end of the tokenizers course, take the **[sparring](tokenizers/Practice.md)**: 18 questions "from the floor," each with an answer.
 
 ### With an AI Assistant (Recommended)
@@ -42,20 +42,20 @@ Each course includes an **`AGENTS.md`** file—an instruction set for an AI assi
 
 If you are an AI assistant visiting this repo:
 - the **entry point** is `AGENTS.md` in the course directory requested by the learner (`tokenizers/AGENTS.md`, `mid-post-training/AGENTS.md`); the root directory also contains a concise [`AGENTS.md`](AGENTS.md) with a roadmap;
-- deliver **one chunk at a time** and wait for "next"; **do not reveal the 🔑 key** before the learner answers;
+- deliver **one chunk at a time** and wait for "next"; **do not reveal the key** before the learner answers;
 - draw evidence **only** from the lessons and `Sources.md`; when a number is missing, say "I don't know" rather than guessing;
 - teach in English and define technical terms on first use (glossaries: `Glossary.md`).
 
 ## Lesson Structure
 
-| symbol | what it is | what you do |
-|---|---|---|
-| 📖 | chunk: our case with numbers, followed by the rule | read |
-| ✅ | comprehension check | answer before proceeding |
-| 🔁 | hypothesis on trial | look for competing explanations with forecasts, then compare with the key |
-| 🔑 | answer key | reveal only after providing your own answer |
-| 🧪 | exercise | predict the outcome, then verify |
-| 🥊 | sparring (tokenizers course) | answer questions "from the floor": number, source, honest "we don't know" |
+| Lesson component | What you do |
+|---|---|
+| chunk: our case with numbers, followed by the rule | read |
+| comprehension check | answer before proceeding |
+| hypothesis on trial | look for competing explanations with forecasts, then compare with the key |
+| answer key | reveal only after providing your own answer |
+| exercise | predict the outcome, then verify |
+| sparring (tokenizers course) | answer questions "from the floor": number, source, honest "we don't know" |
 
 ## Fair Disclosure on Materials
 
@@ -65,6 +65,8 @@ If you are an AI assistant visiting this repo:
 - Estimates are marked **[est.]**.
 
 ## How to Help
+
+Write all repository content in English, including documentation, lessons, exercises, code comments, filenames, and directory names. Keep datasets, quoted source text, and benchmark inputs in their original language when the wording matters. Explain those examples in English. Use plain text labels for lesson sections and omit emoji.
 
 Found a bug, ambiguity, or have a better source? Open an **issue** or a **pull request**. The most valuable comments are of the form "this claim lacks proof" or "here the number does not match the source."
 
