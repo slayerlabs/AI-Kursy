@@ -59,7 +59,8 @@ Jeśli jesteś asystentem AI, który trafił do tego repo:
 
 ## Uczciwie o materiałach
 
-- Liczby pochodzą z naszych pomiarów z **grudnia 2026** (Slayer v6–v9.1, modele 30M–1B) i są opisane w lekcjach razem z metodą. Tam, gdzie się pomyliliśmy, zostawiliśmy to w tekście, bo to też lekcja.
+- Liczby pochodzą z naszych pomiarów z **grudnia 2026**: w kursie tokenizerów to kompresja Slayer v6–v9.1 i test na modelach **30M** (test na 150M jeszcze przed nami; wyniki dla 1,27B pochodzą z cytowanej pracy TokEval, nie od nas). Kurs mid/post-training opiera się na przepisach z literatury, a eksperymenty na naszym modelu ~1B są opisane jako karty przed biegiem (w przygotowaniu). Wszystko jest opisane w lekcjach razem z metodą. Tam, gdzie się pomyliliśmy, zostawiliśmy to w tekście, bo to też lekcja.
+- **Pliki tokenizerów:** Slayer v9 jest w [PR #37 w `slayerlabs/tokenizer`](https://github.com/slayerlabs/tokenizer/pull/37); pliki **v9.1** (o którym mówią TK02–TK04) opublikujemy tam po 10.12.2026.
 - Kursy mają status **szkic**: treść jest kompletna, ale będziemy ją poprawiać po kolejnych eksperymentach (np. wynikach testów tokenizerów na większych modelach).
 - Szacunki są oznaczone **[szac.]**.
 

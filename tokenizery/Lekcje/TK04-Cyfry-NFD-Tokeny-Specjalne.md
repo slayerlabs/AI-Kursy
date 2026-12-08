@@ -33,6 +33,8 @@ Grupy od prawej wyrównują rzędy wielkości: tysiące zawsze w osobnym tokenie
 
 ## 📖 Porcja 1b — superwordy przez liczby: +3% bez łamania reguły (przypadek z 7.12 wieczorem)
 
+> Pliki `v9-xd3b` (v9.1, 64K i 128K) opublikujemy w `slayerlabs/tokenizer` po 10.12.2026; do tego czasu liczby w tej porcji są do sprawdzenia tylko w naszych pomiarach.
+
 Olek w pOnczku pozwolił superwordom łączyć słowa także przez cyfry (`HTTP 200`, `Art. 1`). Sprawdziliśmy to na naszej bazie w trzech krokach, z kryterium zapisanym przed liczbami (cięcie po 3 od prawej w ≥ 99% liczb, 0 martwych tokenów):
 
 | krok | średnia 6 domen | cięcie od prawej | martwe | co poszło nie tak |
