@@ -50,6 +50,7 @@ Zestaw dev v2 (6 domen; średnia geometryczna):
 Testy końcowe (raz, tylko dla zwycięzców): v9.1-64K vs v9: matma +8,4%, czat PL +2,9%, czat EN +3,1%; v9.1-128K vs v9-128K: matma +12,1%, czat PL +3,4%, czat EN +3,9%.
 **Uczciwie o pOnczku:** na sesjach agentów (jego teren) v9.1-64K jest **−4%** za nim, a na plikach konfiguracyjnych i logach −4%. Za to ma 0 martwych tokenów (on 83) i cięcie liczb 100% (on 19%). v9.1-128K wyprzedza go na sesjach (+4%).
 **Czego próbowaliśmy i nie zadziałało (22 warianty w jeden dzień, wszystkie z kryterium sprzed liczb; dziennik wariantów):** więcej i dłuższe superwordy, domieszki PL (literatura, urzędowy, rozmowy, bez ogonków), łacina, struktura przy 64K. Przy 64K domieszki to suma zerowa; działa tylko lepszy podział tekstu.
+**Tokenizery dużych modeli ogólnych** (ten sam zestaw dev, średnia z 6 domen; PL w nawiasie): PLLuM 8B / Llama 3 (128K) 3,98 (PL 2,92), LFM3 (~125K) 3,98 (3,33), Qwen3 (151K) 3,94 (3,08), Gemma 3 (262K) 3,90 (3,65), wobec **v9.1-64K 4,81 (5,29)** i **v9.1-128K 5,30 (6,10)**. Na polskim są słabsze o 40–45% mimo 2–4× większego słownika; na angielskim i kodzie blisko. Bielik v3 (SentencePiece) wymaga osobnej metody liczenia, więc go tu nie ma.
 
 ## 3. Dlaczego to ma prawo działać (mechanizmy)
 
