@@ -52,9 +52,9 @@ Data: TOK-AB PL/EN validation (2.5 MB each) + TokEval built-in math set + ~600 c
 | v9.1-64K | 5.33 | 5.47 | 0.661 | **1.00** | 0.425 | 0.431 | 0.316 | 0 |
 | v9.1-128K | 6.12 | 6.05 | 0.620 | **1.00** | 0.379 | **0.396** | **0.324** | 0 |
 | tok64k | 5.30 | 5.15 | 0.615 | 0.48 | 0.438 | 0.435 | 0.324 | 0 |
-| pOnczek | 5.13 | 5.46 | **0.677** | 0.70 | 0.478 | 0.445 | 0.223 | 83 |
+| pOnczek v1 | 5.13 | 5.46 | **0.677** | 0.70 | 0.478 | 0.445 | 0.223 | 83 |
 
-- Health checks independently confirm our dead token counts (v8 73+2, pOnczek 83, ours 0).
+- Health checks independently confirm our dead token counts (v8 73+2, pOnczek v1 83, ours 0). pOnczek v2, not in this table, has 90 unreachable tokens.
 - Strengths of v9: digits (the only ones with F1 = 1.00), indentations (2× v8), identifiers. Note that while tok64k attains a Rényi efficiency (α = 2) of 0.615 compared to 0.497 for v8, it also exhibits the worst Polish BPB; distinct metric suites and evaluation samples capture disparate aspects of behavior and their values must never be pooled.
 - **Known risk:** TokEval AST alignment is distinctly worse for v9 (0.442) and v9.1 (0.425) than for v8 (0.516) because intra-line superwords merge separate syntactic elements. While intrinsic metrics can serve as an initial screen, they cannot reliably select among close candidates. In TokEval, this measure historically predicted MBPP, but MBPP and IndentationError figures cited in memos remain unverified secondary evidence, and an indentation consistency proxy cannot serve as model evidence against a prompt cost of +0.32 B/token. The historical 150M screening plan omitted v9 entirely; the prospective, revised 150M protocol must include v7, v8, v9, and v9.1 evaluated on the same documents, compared with unpaired tests (seeds are not paired across tokenizers, TK06), with an IndentationError and code-generation check reported from the first stage.
 - Tooling note: health check C6 ("digits") pools numbers of different lengths into a single entropy calculation, triggering warnings across every tokenizer; the proper diagnostic metric to use is `three_digit_boundary_alignment`.

@@ -46,7 +46,7 @@ Why? This is the fundamental research question, not an objection to brush aside.
 
 **7. "A difference between 4.78 and 4.72 is just random noise."**
 Why? Understanding what constitutes stochastic variance versus systematic measurement.
-> **Answer.** A fixed tokenizer gives the same count every time on a fixed file. Another sample of documents can change the ranking. Resample paired document IDs, recompute total UTF-8 bytes divided by total tokens for each tokenizer, and report an interval for their difference. Set a practical tolerance before scoring. A zero-margin PL ≥ v9 gate favors the incumbent. For scale: on dev v2 (blocks of 100 lines, 2,000 resamples) within-sample intervals are ±0.05–0.5%, so differences below about 0.3% are unresolved (v8 vs v9.1 on code: +0.28% [−0.06; +0.61]). The bigger uncertainty is the data source: pOnczek v2 vs v9.1 is −1.89% [−2.02; −1.74] on our dev set but only −0.4 to −0.8% on the external frozen set (home advantage). See TK05.
+> **Answer.** A fixed tokenizer gives the same count every time on a fixed file. Another sample of documents can change the ranking. Resample paired document IDs, recompute total UTF-8 bytes divided by total tokens for each tokenizer, and report an interval for their difference. Set a practical tolerance before scoring. A zero-margin PL ≥ v9 gate favors the incumbent. For scale: on dev v2 (blocks of 100 lines, 2,000 resamples) within-sample intervals are ±0.05–0.5%, so differences below about 0.3% are unresolved (v8 vs v9.1 on code: +0.28% [−0.06; +0.61]). The bigger uncertainty is the data source: pOnczek v2 vs v9.1 is −1.89% [−2.02; −1.74] on our dev set but level on the external frozen set once MBPP line endings are normalised (home advantage). See TK05.
 
 ---
 
@@ -66,7 +66,7 @@ Why? In-model mathematics.
 
 **10b. "pOnczek has numeric superwords (`2026-`, `HTTP 200`) and compresses agent sessions better. Why don't you?"**
 Why? Every lever carries a cost elsewhere.
-> **Answer.** Verified across 1,800 random numbers spanning 4–12 digits: splitting consistent with "chunks of 3 from the right" is satisfied by v9 in **100%** of cases, by pOnczek in **19%** (`3201` → `32|01`), and by v8 in 32%. We took his idea and implemented a constrained version: superwords across numbers up to 3 digits, while longer numbers are strictly split in 3s from the right (`v9-xd3b`). This yields: **+2.9% on average (in-house; vs pOnczek's 3.4% on internal corpora and 0.4% on external benchmarks), agent sessions +2%, R2L 100%, 0 dead tokens**. His unconstrained version yielded +3.4% on home data, but R2L fell to 19%.
+> **Answer.** Verified across 1,800 random numbers spanning 4–12 digits: splitting consistent with "chunks of 3 from the right" is satisfied by v9 in **100%** of cases, by pOnczek in **19%** (`3201` → `32|01`), and by v8 in 32%. We took his idea and implemented a constrained version: superwords across numbers up to 3 digits, while longer numbers are strictly split in 3s from the right (`v9-xd3b`). This yields: **+2.9% on average (in-house; our lead over pOnczek is 3.4% on internal corpora, but on the external set we are level once MBPP line endings are normalised), agent sessions +2%, R2L 100%, 0 dead tokens**. His unconstrained version yielded +3.4% on home data, but R2L fell to 19%.
 
 **10c. "So our colleague's recipe was better by 0.5 points. Why not adopt it?"**
 Why? Pre-registered rule versus post-hoc outcome.
