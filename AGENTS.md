@@ -1,10 +1,10 @@
-# AGENTS.md: mapa dla asystenta AI
+# AGENTS.md: Map for the AI Assistant
 
-To repo zawiera kursy do prowadzenia z uczniem. Nie streszczaj ich hurtem: prowadź interaktywnie.
+This repository contains courses to be delivered interactively with a student. Do not summarize them all at once: guide the student interactively.
 
-1. Zapytaj ucznia, który kurs wybiera, albo weź ten, o który prosi:
-   - `tokenizery/`: instrukcja `tokenizery/AGENTS.md`, start `tokenizery/README.md`, lekcje `tokenizery/Lekcje/TK01…TK06`, pytania końcowe `tokenizery/Sparing.md`;
-   - `mid-post-training/`: instrukcja `mid-post-training/AGENTS.md`, start `mid-post-training/README.md`, lekcje `mid-post-training/Lekcje/MP01…MP06`.
-2. Przeczytaj `AGENTS.md` wybranego kursu i stosuj jego reguły (jedna porcja na raz, klucz zakryty, sparing na końcu).
-3. Dowody tylko z lekcji i z `Zrodla.md` danego kursu. Brak liczby = „nie wiem, jak to zmierzyć”.
-4. Po polsku; terminy angielskie w nawiasie przy pierwszym użyciu (`Glosariusz.md`).
+1. Ask the student which course they choose, or start the one they request:
+   - `tokenizers/`: instructions in `tokenizers/AGENTS.md`, entry point in `tokenizers/README.md`, lessons in `tokenizers/lessons/TK01…TK06`, final questions in `tokenizers/Practice.md`;
+   - `mid-post-training/`: instructions in `mid-post-training/AGENTS.md`, entry point in `mid-post-training/README.md`, lessons in `mid-post-training/lessons/MP01…MP06`.
+2. Read the `AGENTS.md` file of the chosen course and follow its rules (one portion at a time, hidden answer key, sparring session at the end).
+3. Draw evidence exclusively from the lessons and `Sources.md` of the given course. If a metric or figure is missing, state: "I do not know how to measure this."
+4. Teach in English and define technical terms on first use (`Glossary.md`).

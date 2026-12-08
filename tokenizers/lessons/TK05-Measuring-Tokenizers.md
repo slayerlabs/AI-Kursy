@@ -1,0 +1,113 @@
+---
+type: course-lesson
+id: TK05
+title: "How we evaluate a tokenizer without fooling ourselves"
+status: draft
+author: Arkadiusz Słota
+date: 2026-12-07
+tags: [science, tokenizer, evaluation, methodology]
+format: "our case -> rule; thesis on the table; mini-check; exercise; sparring; key"
+---
+
+# TK05 — How we evaluate a tokenizer
+
+**Why this lesson matters:** every metric reported in TK01–TK04 is only as credible as the evaluation methodology behind it. The most common pushback in peer reviews is: "you overfit to your benchmark." This lesson documents our measurement framework: what we measure, on which corpora, in what sequence, and how we handle empirical discrepancies when predictions fail.
+
+## 📖 Segment 1 — primary metric: bytes per token
+
+**B/token** = total UTF-8 bytes of text / total token count (excluding the initial BOS token). A higher value indicates fewer tokens needed to encode the same raw text.
+
+We evaluate strictly **per domain**: domain total UTF-8 bytes / domain total tokens (not the unweighted mean of per-file ratios, which would assign equal influence to short and long documents). Dev split domains (active since 2026-12-07 16:05Z): Polish, English, code (10 languages), agent workloads (tool invocations, JSON schemas, diff patches), **mathematics, and chat dialogues** (real-world user turns). Note that characters per token (such as 3.92 vs. 3.24) reflects script-level graphemes, which differs fundamentally from UTF-8 bytes per token.
+
+For composite rankings, we report the **geometric mean** across domain aggregates:
+$$\text{GM} = \left(\prod_{i=1}^{k} \text{B/token}_i\right)^{1/k}$$
+This formulation penalizes domain degradation symmetrically across relative scale changes (a +10% gain and a -9.09% drop cancel out to a ratio of 1.0; note that a +10% boost followed by a -10% decline yields $1.1 \times 0.9 = 0.99$).
+
+| | PL | Term | code | agent | math | chat | geometric mean |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| v8 | 4.991 | 5.222 | 3.721 | 4.351 | 3.894 | 4.774 | 4.457 |
+| **v9** | 5.252 | 5.552 | 3.652 | 4.921 | 4.064 | 4.806 | 4.660 |
+| tok64k | 5.379 | 5.284 | 3.664 | 4.758 | 3.848 | 4.663 | 4.552 |
+
+*(Note on artifact traceability: the evaluation score of 4.660 B/token for v9 on this specific dev suite differs from the 4.673 B/token reported for PR37 `v9-math8-pl30`; git hash `7cede60c` was used strictly as an interim screening checkpoint and must not be treated as identical to final PR37 artifacts. Although tokenization on static files is deterministic, document sampling uncertainty remains across corpus draws; applying a zero-margin threshold $\text{PL} \ge \text{v9}$ inherently favors the incumbent baseline, so candidate selection must rely on paired document bootstrap confidence intervals and prespecified practical equivalence margins. In mathematical text, while bundled contrasts between v9 and tok64k showed a +5.6% difference on FineMath, isolating the contribution of numeric token merges requires single-digit ablation experiments; furthermore, separator-based inference studies such as Singh & Strouse cannot be taken as training-time evidence for digit-chunking orientation.)*
+
+✅ Mini-check: Why do we use the geometric mean instead of the arithmetic mean across domains?
+
+### Reading the measurement records
+
+| Record | What can be identified |
+|---|---|
+| Six-domain development table above | The row labelled v9 averages 4.660 UTF-8 bytes/token. |
+| N13 and PR #37 | The baseline is v9-math8-pl30, averaging 4.673 bytes/token. The course does not establish that its artifact and evaluation manifest match the 4.660 row. |
+| TOK-AB-01 | The v9 screen arm is identified by `7cede60c`. Keep that identifier scoped to the screen. |
+| Rényi efficiency | TK05 reports 0.478 and N11 reports 0.4779 for v9, compatible at the displayed precision. The TokEval table reports 0.635 for its v9 row. The separate 0.468 → 0.509 comparison lacks a common manifest tying it to either series. Compare values only within an identified evaluation. |
+| Agent sessions | The 3.92 vs 3.24 comparison counts characters per token. A Polish letter such as `ą` is one character and two UTF-8 bytes. |
+
+
+## 📖 Segment 2 — intrinsic and structural diagnostics (compression can be engineered)
+
+Compression gains can be artificially inflated by tailoring vocabulary merges to specific repetitive patterns at the expense of syntax boundaries and representation entropy. We track structural and distribution-level diagnostics alongside raw B/token:
+
+| Metric | Defect captured | v8 | v9 |
+|---|---|---:|---:|
+| **Round-trip integrity** (`decode(encode(x)) == x` byte-for-byte) | Character dropping / decoding corruption | PASS | PASS |
+| **Dead tokens** (token fails to reproduce itself via standard encode) | Wasted vocabulary capacity (TK02) | 75 | 0 |
+| **Domain worst-case ratio** ($\min_i [\text{domain}_i / \text{v8}_i]$) | Unbalanced gains sacrificing a single domain | 1.000 | 0.982 (code) |
+| **Rényi efficiency** ($\alpha = 2.5$) | Highly skewed token distributions (Zouhar et al., 2023) | 0.453 | 0.478 |
+| **Unused tokens on dev split** | Over-allocated vocabulary capacity | 26.9% | 26.0% |
+| Punctuation+`\n`, `\n`+indent, longest merge | Unsanitary cross-boundary merges (TK02) | 589 / 26 / 41 B | 0 / 0 / 32 B |
+
+Intrinsic metrics serve to screen out pathological merges, but they cannot replace downstream model evaluations when ranking closely matched candidates. For example, TokEval AST parse preservation scores degraded on v9 (0.442) and v9.1 (0.425) relative to v8 (0.516). Conversely, tok64k achieved a Rényi efficiency of 0.615 compared to 0.497 for v8, despite displaying worse Polish BPB performance. Never pool metric suites or sample sets indiscriminately. Furthermore, downstream code metrics such as MBPP execution, `IndentationError` rates, and Apertus benchmark figures found in internal memos remain unverified secondary evidence; structural indentation consistency is an operational heuristic, not conclusive proof that model task performance offsets an observed +0.32 B/token prompt overhead.
+
+Architectural rule (2026-12-07): "We optimize for tokenizer structural competence across general workloads, independent of who runs the evaluation." In practice, candidate elimination is driven by **worst-case domain degradation**, not aggregate averages alone.
+
+## 📖 Segment 3 — evaluation splits: development versus sealed test holdouts
+
+- **Dev suite** (active iteration and checkpoint screening): internal curated sets (FLORES PL/EN, `bench_agent`, 10 code languages) + mathematics (FineMath shard 40) + chat transcripts (WildChat shards 11–13).
+- **Originally designated holdouts:** bench2, external agent traces (test_ood), Arek’s held-out corpus, FineMath shard 50 and WildChat shard 10. Track exposure separately for each file and candidate.
+
+If a candidate outranks the field on dev but deteriorates on sealed suites, the merges have overfit the development distribution. Transparent disclosure: preliminary cuts of bench2 were inspected during the initial evaluation of the first two v9 prototypes prior to freezing our protocol, and N15 Wolne Lektury texts were previously exposed in public test sets; repeatedly scoring winner iterations against the same test assets effectively converts them into dev corpora.
+
+**Home-court bias: tokenizers routinely show superior compression on familiar data distributions.** Empirical records from 2026-12-08 demonstrate this shift:
+- On our in-house development benchmark, candidate v9.1 exhibited a +2.9% overall compression advantage, and +3.4% specifically over pOnczek, while trailing tok64k on Polish by only 1.6%. When evaluated on **external, unadapted benchmarks** (KLEJ, WikiText, HumanEval, MBPP, GSM8K, BFCL), the lead over pOnczek contracted to 0.4% (a small observed difference), and Polish compression fell into a dead heat across all three tokenizers.
+- Similarly, a parity-aware BPE variant designed to equalize Polish and English token lengths on FLORES achieved a +1.6% efficiency bump on FLORES; when assessed on an independent held-out parallel corpus, that compression delta collapsed to zero.
+
+Protocol mandate: Maintain an **independent, externally maintained test suite** that was neither collected, preprocessed, nor tuned by the tokenizer development team. Lock it with cryptographic checksums and evaluate it once on the designated production nominee.
+
+## 📖 Segment 4 — corpus leakage detection and overlap screening
+
+When evaluation texts leak into tokenizer pre-training corpora, the BPE merge tree memorizes exact subword sequences, producing artificially deflated token counts that fail to generalize to real-world inference.
+1. **File-level separation:** Verification that evaluation sets originate from distinct data shards not referenced in the pre-training manifests of v8, v9, or tok64k.
+2. **13-gram overlap filtering:** Evaluation documents are partitioned into non-overlapping 200-word windows; a segment is flagged as contaminated if $\ge 50\%$ of its constituent 13-word sequences are present in the training corpus. Any document exhibiting $\ge 10\%$ cumulative 13-gram contamination is excised from the evaluation suite.
+An example from today (model validation test, GitHub code): **229 of 1,436** segments contaminated (shared files and licenses); after filtering, **5**. Polish 11 → 0, English 7 → 1.
+
+**Instrument check:** before you compare your tokenizer with someone else's result, reproduce their number. On a colleague's sessions, our script yielded exactly their 2.89 and 3.08 for v6, confirming that rendering and calculation are identical.
+
+## 📖 Segment 5 — criteria before numbers and handling forecast misses
+
+We wrote the selection criteria for v9 into the script **before** looking at the variant results: geometric mean; 0 dead tokens; code ≥ 98% of v8; PL ≥ v9 (note that an unyielding zero-margin PL ≥ v9 rule inherently favors the incumbent over close candidates, whereas a paired document bootstrap and a prespecified practical tolerance provide a more principled decision boundary); (dev2) no domain < 99% of v9. Thanks to this, "variant pl2 wins by 0.1%, but code is 97.96%" triggers an immediate **rejection**, not a debate.
+
+Forecasts are also recorded before seeing numbers. Today three missed (superwords, PL sources, agent 20%), and that is actionable **information**: at 64K, the method has reached saturation. Hiding missed forecasts means learning the wrong lesson.
+
+**Example of "the lever works, but the rule rejects it" (07.12, 16:32Z):** `v9-math8` (math at 8% in the corpus instead of 4%) produced math at **+2.0%** and a 6-domain mean of **+0.3%**, but Polish dropped by 0.5% because PL decreased from 0.30 to 0.28 in the mix. The strict PL ≥ v9 condition rejects the variant. The proper response is to evaluate a **new variant** (math at 8% at the expense of EN, PL held constant) with a new forecast, rather than relaxing the rule post hoc after inspecting the numbers.
+
+**Example of "a gain on synthetic text that vanishes on real data" (07.12, 17:31Z):** ~10% of real Polish prompts lack diacritics, and v9 encodes them poorly (2.42 B/token). Variant `v9-bezogonkow` (8% of Polish documents additionally stripped of diacritics) yielded **+9.1% on FLORES-pl with diacritics removed**, but only **+0.5% on real diacritic-free prompts**. Conclusion: the weak prompt performance stems from a different root cause (short, colloquial texts containing typos and inline code snippets). Had we evaluated exclusively on synthetically stripped text, we would have declared a false victory. Furthermore, the variant failed the code threshold (97.9% of v8) and is rejected on those grounds as well.
+
+## 🔁 Hypothesis on trial
+
+**Hypothesis:** "It is sufficient to compare B/token on a single good evaluation set."
+Challenge this.
+
+> 🔑 Key: (1) A single set carries severe overfitting risk (selecting and evaluating on the identical data); (2) aggregate averages mask domain-specific regressions (e.g., v9 code −1.9%); (3) raw compression metrics cannot detect dead tokens, skewed allocation distributions, or data contamination; (4) without instrument checks, you cannot verify whether your pipeline measures the same underlying quantities as external benchmarks. Conclusion: separate dev sets from one-time final test splits, enforce minimum per-domain thresholds, practice vocabulary hygiene, verify strict split disjointness, and calibrate instrument controls.
+
+## 🧪 Exercise
+
+Compare v9 with tok64k using the variant selection script on dev v2—before checking the output, predict which domain tok64k will win against v9 (hint: TK04).
+
+## 🥊 Sparring
+
+1. "How did you verify that you are not evaluating on the tokenizer's training data?"
+2. "Why did you modify the dev set mid-stream (adding chat and math)?"
+3. "Your forecasts missed the mark. Why should we trust your conclusions?"
+
+> 🔑 (1) Enforced document-level file disjointness along with a 13-gram scanner reporting exact match counts (code dropped from 229 → 5 segments). (2) We added domains **prior** to building targeted variants for them (committed to the script and logged in the team journal with timestamps); existing domains and acceptance thresholds remained intact. (3) Precisely because of this rigor: forecasts and acceptance criteria are fixed before inspecting metrics, and all empirical outcomes—including unfavorable ones—are reported transparently. A falsified forecast revealed a genuine technical constraint (diminishing returns and saturation at 64K).

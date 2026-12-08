@@ -1,0 +1,110 @@
+---
+type: course-lesson
+id: TK06
+title: "On-Model Testing (BPB, Byte-Parity, Random Seeds) and the 64K/128K Vocab Family"
+status: draft
+author: Arkadiusz Słota
+date: 2026-12-07
+tags: [science, tokenizer, bpb, screening, family]
+format: "our case -> rule; thesis on trial; mini-check; task; sparring; key"
+---
+
+# TK06 — On-Model Testing and the Vocabulary Family
+
+**Why this lesson matters:** Compression is a promissory note; the model is the proof. You must be able to explain how to compare models trained with different tokenizers fairly and why vocabulary size is an architectural commitment that binds an entire model family for years.
+
+## 📖 Segment 1 — Why We Do Not Compare Per-Token Loss
+
+Cross-entropy loss is computed **per token**. A tokenizer that fragments text into finer-grained units has a higher frequency of trivial, highly predictable subwords (e.g., diacritics split from base letters), which yields an artificially **lower per-token loss**, even when the underlying language model is strictly worse.
+
+Example from your A/B screen (`SlayerLab/TokenizerTest-32m-A/B`): Arm B segments more aggressively and achieves a lower bits-per-token score (4.395 vs. 4.668), yet produces a strictly **worse bits-per-byte** result.
+
+**BPB (Bits Per Byte)** = $\frac{\sum -\log_2 p(\text{token}_i)}{\text{total UTF-8 bytes of target text}}$. Because the evaluation bytes remain identical across every tokenizer, BPB provides a strictly normalized, cross-vocabulary benchmark metric.
+
+✅ Check: Why does a "lower loss" fail to imply a "better model" when comparing different tokenizers?
+
+## 📖 Segment 2 — The Protocol for Fair Comparison (TOK-AB-01 Spec)
+
+1. **Strict Byte-Parity Across All Arms** (11.77 GB in an identical sequential stream). Tokenizers with higher compression process fewer sequence steps, translating to lower total training FLOPs; these efficiency differences **must be reported separately** alongside iso-FLOP comparisons.
+2. **Identical Model Architecture, Recipe, and Seeds.** Stage 1a: Glint 32M baseline adapted from your preliminary run (15 layers, $d=384$, context length 1024, Muon optimizer). Each arm utilizes a vocabulary size of 64K, rendering embedding parameter counts identical across arms. Across these 32M–39M parameter configurations, the $65\,536 \times 384$ embedding matrix accounts for 25.2M parameters—a dominant fraction of the total parameter budget.
+3. **BPB Evaluated on Fixed Held-Out Validation Bytes**, completely disjoint from pre-training corpora (TK05), partitioned across PL, EN, code, and agent domains.
+4. **Three Seeds per Arm.** Empirical variance is estimated from the standard deviation across the three runs of the baseline tokenizer (v8). Note that a sample standard deviation derived from three seeds retains only two degrees of freedom ($df = 2$). A domain win was operationally defined as an improvement satisfying $\Delta \text{BPB} > \max(2 \times \text{SD}_{\text{seeds}}, 0.5\%)$.
+5. **Pre-Registered Decision Rules Before Inference**, including: a tie across all domains triggers candidate selection via compression efficiency and dictionary hygiene alone, without advancing the candidate to the ~1B parameter evaluation stage. Note that this threshold logic represents an operational screening rule rather than formal statistical inference.
+
+Arms: v7 (`3bfc3ad8`), v8 (`42fd6800`), v9 (`7cede60c`), and tok64k (`a50a17c0`). Totaling 12 runs on an 8× RTX 4090 cluster, starting 15:56Z 07.12, completing at ~01:00Z. Note that evaluating tok64k against v8 constitutes a bundled contrast that conflates multiple design interventions simultaneously.
+
+Your earlier single-seed run (38.9M parameters): Arm A outperformed Arm B by 0.37% BPB on general validation and 0.94% on held-out set W, with the performance delta stabilizing past ~4 billion bytes. However, with $n=1$ seed, true signal could not be disentangled from run-to-run noise; a multi-seed protocol addresses this limitation.
+
+With three independent normal seed observations, the baseline SD has two degrees of freedom. Its 95% interval for the population SD is approximately 0.52 to 6.28 times the observed SD. This describes uncertainty in SD, not a confidence interval on the threshold or the v9.1–v9 effect.
+
+The prospective 150M comparison includes both v9 and v9.1. It specifies paired seed and document resampling, practical margins, multiplicity and a separate single-feature ablation. [Follow-up card TOK-AB-02](../cards/TOK-AB-02.md)
+
+## 📖 Segment 3 — What Scale Is Sufficient?
+
+- **10M Is Insufficient:** With a 64K vocabulary and hidden size $d=256$, the embedding layer alone consumes 16.8M parameters, resulting in an architecture dominated almost entirely by lookup tables rather than contextual transformer depth.
+- **Empirical Literature:** Schmidt et al. (2024) evaluate 54 models at the 350M scale (alongside 1.3B and 2.4B runs). Lotz et al. (2025) demonstrate that 350M models predict rank-ordered tokenizer differences visible at 2.7B, showing that in multilingual regimes, relative ordering remains largely stable. However, transferring findings from 350M $\to$ 2.7B does not empirically validate extrapolation down to the 32M scale, where embedding parameters represent over 60% of the entire model footprint.
+- **Code Signals Are Suppressed at Small Scales:** Benefits derived from clean syntactic splitting (e.g., pass@k on MBPP, Python indentation consistency) remain mostly latent until models scale to ~1B parameters. Consequently, Stage 1a decisions are strictly governed by PL and EN BPB, with code and agent domains tracked descriptively. Stage 1b (150M) and eventual ~1B evaluations require positive signal at earlier gates.
+
+## 📖 Segment 3b — 30M Screening Results (07–08.12.2026, 3 Seeds, Script-Evaluated TOK-AB-01 Card Rules)
+
+| BPB vs. v8 (lower = better) | PL | Term | Code | Agent | Training Steps | Historical nomination? |
+|---|---:|---:|---:|---:|---:|---|
+| **v9.1 (`v9-xd3b`)** | −0.11% tie | **−0.59% win** | −0.09% | −0.59% | **77,840 (−5.4%)** | **yes** |
+| v7 | +0.10% tie | **−0.94% win** | +1.16% | −0.63% | 86,440 (+5.0%) | yes |
+| v9 | +0.16% tie | −0.38% tie | +0.31% | −1.09% | 79,590 (−3.3%) | no (all ties) |
+| tok64k | **+1.24% loss** | +0.03% tie | +1.66% | −0.09% | 81,190 (−1.4%) | no |
+
+In Stage 1a, advancement was governed solely by PL and EN validation gates (Code and Agent were tracked without formal decision weight). Under these heuristics, v9.1 was nominated as it avoided underperforming v8 across all monitored domains while minimizing training steps.
+
+Important methodological caveats apply to these screening results:
+- **Statistical Significance vs. Heuristic Decision:** The margin between v9.1 on EN (−0.59%) and v9 on EN (−0.38%) is 0.21 percentage points. Given the standard deviation estimated with only $df = 2$, neither model reliably ranks above the other.
+- **Multiple Comparisons:** Eight unadjusted pairwise comparisons were evaluated simultaneously across the table. Furthermore, Arm F (v9.1) was introduced post-hoc outside the original four-arm, 12-run TOK-AB-01 matrix. Its nomination must therefore be classified as exploratory rather than confirmatory.
+- **Confounded Ablation:** Candidate v9.1 bundles multiple modifications simultaneously (including `math8`, `pl30`, and `xd3b`). Because these variables were not varied independently via single-toggle ablations, the effect of numeric superwords cannot be isolated from these screening results.
+- **150M Scale Up Protocol:** While historical planning documents omitted v9 from downstream evaluations, the prospective protocol incorporates v7, v8, v9, and v9.1 trained across matched seeds and identical document streams, reporting paired uncertainties across all runs.
+
+Key Takeaways:
+1. **Compression $\neq$ Generalization Quality.** While tok64k posted the strongest Polish text compression on the development corpus, the resulting model exhibited the **worst** Polish BPB (+1.24% regression). A vocabulary that packs bytes more densely does not necessarily construct an inductive bias that is easier for a language model to optimize.
+2. **Equal bytes do not mean equal compute.** A tokenizer that compresses better takes fewer steps on the same text (v9 takes 8.6% fewer steps than v7). A tie in BPB with fewer steps is therefore a compute win. That is why the card includes an auxiliary metric: BPB at matched FLOPs.
+3. **Read rules from the card, not from memory.** Two errors in the initial interpretation (after 2 seeds), both publicly corrected within 25 minutes: (a) the threshold must be computed from the variance of each domain separately (on the agent domain, 2·SD ≈ 1.1%, so −0.70% is a tie); (b) in stage 1a, **only PL and EN** are decisive. From then on, the verdict is computed by the evaluation script using the test card rules.
+4. **"Right at the threshold" is not a result.** After 2 seeds, v9 had −0.50% on EN against a 0.5% threshold; after 3 seeds it was −0.38%, which constitutes a tie. If a "win" had been declared back then, it would have had to be retracted. Hence the "inconclusive" result in the decision rule (more seeds or scale, not interpretation).
+
+✅ Check: why is "v9 has a tie in BPB" still an argument in favor of v9?
+
+## 📖 Chunk 4 — vocabulary family: why 128K for 1B → 4B → larger
+
+Training cost per byte (Ania's formula): (2·N + 2·d·V) FLOPs per token / bytes per token. N = non-embedding parameters, d = hidden width, V = vocabulary size. Bytes per token from Ania's bench2: 64K = 4.73, 128K = 5.14 (geometric mean). [EST.]
+
+| model (width) | 64K embeddings | 128K embeddings | cost per byte: 128K vs 64K |
+|---|---:|---:|---:|
+| 1B (2048) | 134M | 268M | **+4.1%** |
+| 4B (3072) | 201M | 403M | **−3.2%** |
+| 11B (4096) | 268M | 537M | **−5.6%** |
+
+Measured (our dev): v9-128K averages **+10%** bytes/token compared to v9-64K; code is 3.92 vs v8's 3.72 (**+5%**), meaning the sole weakness of v9 vanishes at 128K.
+
+**Why use one tokenizer for the entire family:**
+- **draft / speculative decoding:** a small model proposes several tokens, a large model verifies them; requires **the exact same tokenizer** (a nested vocabulary is not sufficient, because the larger model chunks the same text into longer tokens);
+- **logit distillation:** requires shared token IDs;
+- **shared data and pipelines**, model scaling without a vocabulary transplant (Remek: a transplant is doable, but I wouldn't recommend it).
+
+Current state: SlayLiq (LFM3, 125K) and Slayer (v6/v8) do not share a vocabulary. LFM3 is ruled out as a family tokenizer: Polish is 3.33 B/token vs 6.12 in Ania's 128K, which is **1.84× more tokens**.
+
+## 🔁 Hypothesis on the Bench
+
+**Hypothesis:** "Let's just pick the tokenizer that yields the best result on our 1B model, and call it a day."
+Challenge this.
+
+> 🔑 Key: (1) the optimum for 1B (64K) is not the optimum for 4B and larger (128K is cheaper per byte starting from ~4B); (2) changing the tokenizer later = vocabulary transplant or training from scratch; (3) speculative drafting and distillation require the same tokenizer across the entire family; (4) the 30M/150M screening resolves the tokenization segmentation method, not the vocabulary size, because a small model always favors a small vocabulary. Conclusion: choose the method from the screen, determine the size from the family compute budget; make the decision before launching the 4B model. What would falsify this: if the cost per byte at 4B were higher for 128K than 64K in actual throughput benchmarks.
+
+## 🧪 Exercise
+
+Calculate the cost per byte yourself using the formula for a 3.5B model (d = 3072, N ≈ 3.3B) at 64K and 128K. Predict the sign of the difference before calculating.
+
+## 🥊 Sparring
+
+1. "Your 30M screening is a toy. What is it supposed to prove?"
+2. "Why aren't you comparing loss like everyone else?"
+3. "Why 128K for the 1B model if it incurs a cost penalty?"
+4. "Can the current Slayer1B serve as a speculative draft model for the new 4B?"
+
+> 🔑 (1) Stage 1a is historical protocol intended to resolve PL and EN (BPB, 3 seeds, identical byte data) and is directly comparable 1:1 with the earlier A/B test; it does not resolve code, and we state that explicitly; 150M and ~1B runs are triggered only after a clear signal. Note that in the 30M screening, 65,536 × 384 = 25.2M embedding parameters account for the vast majority of the 32–39M total parameters, meaning small-scale results must distinguish the historical screening rule from broader architectural inference, and Lotz transfer findings (350M to 2.7B) do not validate this 30M scale. (2) Loss per token depends on how granularly the tokenizer segments text (your test: B achieves lower bits per token, but worse bits per byte); we compare BPB over identical raw bytes. (3) Because 1B is one member of a larger family: 1B pays ~4%, 4B gains ~3%, 11B gains ~6%, and speculative drafting as well as distillation require a shared tokenizer. (4) No: it uses the v6 32K tokenizer; a speculative draft model would have to be a new 1B model trained on the shared family tokenizer, for instance distilled from the 4B model.
