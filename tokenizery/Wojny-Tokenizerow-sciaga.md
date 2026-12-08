@@ -72,7 +72,7 @@ Testy końcowe (raz, tylko dla zwycięzców): v9.1-64K vs v9: matma +8,4%, czat 
 | „Dlaczego nie 128K?” | Dla rodziny 1B → 4B → większe rekomendujemy 128K (rachunek: 1B +4% kosztu na bajt, 4B −3%, 11B −6%); przesiew rozstrzyga **metodę** przy 64K, rozmiar to osobna decyzja przed 4B. |
 | „Kod gorszy niż v8.” | v9: −1,7%. **v9.1-64K: 99,7% v8**, czyli praktycznie remis; w 128K kod jest **+7%** wobec v8. |
 | „Olek ma superwordy przez cyfry i lepiej kompresuje. Czemu nie?” | Wzięliśmy pomysł, ale z warunkiem: jego wersja wprost daje +3,4%, ale tnie liczby po 3 od prawej tylko w 19% (`1234567` → `12345|67`). Nasza wersja bierze 87% zysku przy 100% zgodności. Warunek zapisaliśmy przed liczbami, z literatury o arytmetyce (Singh i Strouse 2024). |
-| „Tokeny `<tool_call>` jako specjalne oszczędzą tokeny.” | Tak, ale llama.cpp zamienia napis tokenu dodanego w token także w niezaufanym tekście, czyli otwiera drogę do wstrzyknięć. Świadomy kompromis (nitka N3). |
+| „Tokeny `<tool_call>` jako specjalne oszczędzą tokeny.” | Tak, ale llama.cpp zamienia napis tokenu dodanego w token także w niezaufanym tekście, czyli otwiera drogę do wstrzyknięć. Świadomy kompromis (decyzja o tokenach specjalnych, TK04). |
 | „Mały model nic nie pokaże.” | Wszystkie ramiona mają 64K, więc tablica embeddingów jest identyczna; przepis Glint 32M daje wynik zestawialny z wcześniejszym testem Arka (0,4–0,9% różnicy BPB). Kodu przy tej skali nie rozstrzygamy i mówimy to. |
 
 ## 5. Czego nie wiemy (powiedzieć sami, zanim zapytają)

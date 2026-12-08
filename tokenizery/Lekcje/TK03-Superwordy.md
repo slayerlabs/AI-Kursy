@@ -77,12 +77,12 @@ Ania zmierzyła odsetek promptów urwanych po słowie, które tną się inaczej 
 
 **Co z tego wynika:** przy generowaniu dobrze jest zaczynać odpowiedź od granicy, którą model zna (np. nowa linia albo token sterujący), albo stosować „token healing” (cofnięcie ostatniego tokenu promptu). To do sprawdzenia przy Slayer v9 w praktyce.
 
-## 🔁 Teza na ławie
+## 🔁 Hipoteza na ławie
 
-**Teza:** „Superwordy to czysty zysk: mniej tokenów, ta sama treść.”
+**Hipoteza:** „Superwordy to czysty zysk: mniej tokenów, ta sama treść.”
 Podważ.
 
-> 🔑 Klucz: (1) granica promptu: do 59% promptów agentowych tnie się inaczej niż w pełnym tekście; (2) superwordy zabierają miejsce tokenom bazowym, a rzadkie superwordy będą niedouczone (Magikarp); (3) przez interpunkcję na regexie sklejającym zbiły MBPP (Apertus w memo Ani); (4) nasycenie: przy 64K więcej superwordów nie daje nic. Synteza: superwordy w linii na czystym podziale = duży zysk kompresji (agent), koszt na granicy promptu; jakość na modelu to otwarte pytanie (przesiew). Kryterium obalenia: v9 nie lepszy od v8 w BPB agenta/JSON przy 150M.
+> 🔑 Klucz: (1) granica promptu: do 59% promptów agentowych tnie się inaczej niż w pełnym tekście; (2) superwordy zabierają miejsce tokenom bazowym, a rzadkie superwordy będą niedouczone (Magikarp); (3) przez interpunkcję na regexie sklejającym zbiły MBPP (Apertus w memo Ani); (4) nasycenie: przy 64K więcej superwordów nie daje nic. Wniosek: superwordy w linii na czystym podziale = duży zysk kompresji (agent), koszt na granicy promptu; jakość na modelu to otwarte pytanie (przesiew). Co by to obaliło: v9 nie lepszy od v8 w BPB agenta/JSON przy 150M.
 
 ## 🧪 Zadanie
 

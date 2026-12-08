@@ -6,7 +6,7 @@ status: do-przerobienia
 author: Arkadiusz Słota
 date: 2026-12-06
 tags: [nauka, ewaluacja, dekontaminacja, souping, merging]
-format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; teza do podważenia; mini-sprawdzenie; zadanie praktyczne; klucz"
+format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; hipoteza i konkurencyjne wyjaśnienia; mini-sprawdzenie; zadanie praktyczne; klucz"
 zrodlo: "Zrodla.md: Tülu 3 (§2.2, §7.4, Tabela 14), OLMo 2 (§4.1, §4.4.2, §4.5, Tabela 14), Olmo 3 (§3.5.3–3.5.4), SmolLM3 (Model Merging)"
 ---
 
@@ -61,11 +61,11 @@ Slayer v8 koduje polski o 2–3% oszczędniej niż v7, a angielski o 11% (bajty 
 
 Reguła: miara pośrednia (kompresja) to bramka wstępna. Twierdzenie o jakości modelu wymaga miary na modelu.
 
-## 🔁 Teza do podważenia — Twój ruch
+## 🔁 Hipoteza na ławie — Twój ruch
 
-> **Teza:** „Uśrednianie wag zawsze poprawia model.”
+> **Hipoteza:** „Uśrednianie wag zawsze poprawia model.”
 
-✍️ Napisz własną antytezę. Podpowiedź: porównaj OLMo 2 (anneale), Olmo 3 (7B vs 32B) i Tülu 3 (SFT). (Potem 🔑.)
+✍️ Sformułuj co najmniej dwa konkurencyjne wyjaśnienia z własnymi prognozami (co by je obaliło?). Podpowiedź: porównaj OLMo 2 (anneale), Olmo 3 (7B vs 32B) i Tülu 3 (SFT). Reguły oceny: „Zasady metody” w [Hipotezy.md](../Hipotezy.md). (Potem 🔑.)
 
 ## ✅ Mini-sprawdzenie (własnymi słowami, potem 🔑)
 
@@ -88,5 +88,5 @@ Cel: plan ewaluacji dla naszej przyszłej wersji instruct.
 
 ## 🔑 Klucz (dla nauczyciela)
 
-- Teza: antyteza = Olmo 3 7B (scalanie bez zysku), Tülu 3 SFT (soup nie zawsze lepszy); pomaga głównie przy biegach na tej samej mieszance z różną kolejnością danych (OLMo 2) albo przy odzyskiwaniu utraconej umiejętności (SmolLM3). Synteza: łączenie to eksperyment z gałęzią kontrolną, nie reguła.
+- Konkurencyjne wyjaśnienia: Olmo 3 7B (scalanie bez zysku), Tülu 3 SFT (soup nie zawsze lepszy); pomaga głównie przy biegach na tej samej mieszance z różną kolejnością danych (OLMo 2) albo przy odzyskiwaniu utraconej umiejętności (SmolLM3). Co rozstrzyga: soup vs najlepszy pojedynczy checkpoint z gałęzią kontrolną, wybór na części deweloperskiej, raport raz na niewidzianej; zysk tylko przy checkpointach z tej samej mieszanki albo tylko na utraconej umiejętności wskazuje, które wyjaśnienie zostaje.
 - Mini 1: 200 do decyzji, 1 119 do raportu. Mini 2: zapamiętywanie najsilniejsze pod koniec treningu. Mini 3: pomogło: anneale OLMo 2, 32B Olmo 3, RULER w SmolLM3; nie pomogło: 7B Olmo 3, część SFT Tülu 3. Mini 4: √(0,5·0,5/10042 + 0,49·0,51/10042) ≈ 0,0071, czyli ok. 0,7 pp.

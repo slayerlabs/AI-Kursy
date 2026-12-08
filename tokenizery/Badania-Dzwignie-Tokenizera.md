@@ -7,6 +7,8 @@ stan: v0.1 (przed liczbami wariantów sw24k/sw32k/agent20/pl2)
 
 # Dźwignie tokenizera: research i nitki dialektyczne
 
+> Zapis historyczny z 7–8.12.2026 w starej formie (teza/antyteza). Od 8.12 nowe badania prowadzimy metodą silnego wnioskowania: konkurencyjne wyjaśnienia z prognozami i eksperyment rozstrzygający.
+
 **Zasada Arka (7.12, 15:01Z):** „Robimy pod kompetencje tokenizera i jego sprawność niezależnie, kto testuje”. Przekładam to na trzy reguły pomiaru, zanim ruszymy jakąkolwiek dźwignię:
 
 1. **Najgorsza domena się liczy.** Raportujemy średnią i **minimum** po domenach i zestawach. Wariant, który podnosi średnią kosztem jednej domeny, nie jest „kompetentniejszy”.

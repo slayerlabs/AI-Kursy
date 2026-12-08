@@ -79,12 +79,12 @@ Zmierzone (nasz dev): v9-128K średnio **+10%** bajtów/token wobec v9-64K; kod 
 
 Stan dziś: SlayLiq (LFM3, 125K) i Slayer (v6/v8) nie mają wspólnego słownika. LFM3 jako rodzinny odpada: polski 3,33 B/token vs 6,12 w 128K Ani, czyli **1,84× więcej tokenów**.
 
-## 🔁 Teza na ławie
+## 🔁 Hipoteza na ławie
 
-**Teza:** „Wybierzmy tokenizer, który daje najlepszy wynik na naszym 1B, i tyle.”
+**Hipoteza:** „Wybierzmy tokenizer, który daje najlepszy wynik na naszym 1B, i tyle.”
 Podważ.
 
-> 🔑 Klucz: (1) optimum dla 1B (64K) nie jest optimum dla 4B i większych (128K tańszy na bajt od ~4B); (2) zmiana tokenizera później = przeszczep albo trening od nowa; (3) draft i destylacja wymagają tego samego tokenizera w całej rodzinie; (4) przesiew 30M/150M rozstrzyga metodę cięcia, nie rozmiar, bo mały model zawsze woli mały słownik. Synteza: metoda z przesiewu, rozmiar z rachunku dla rodziny; decyzja przed startem modelu 4B. Kryterium obalenia: przy 4B koszt na bajt 128K wyższy niż 64K w rzeczywistym pomiarze tempa.
+> 🔑 Klucz: (1) optimum dla 1B (64K) nie jest optimum dla 4B i większych (128K tańszy na bajt od ~4B); (2) zmiana tokenizera później = przeszczep albo trening od nowa; (3) draft i destylacja wymagają tego samego tokenizera w całej rodzinie; (4) przesiew 30M/150M rozstrzyga metodę cięcia, nie rozmiar, bo mały model zawsze woli mały słownik. Wniosek: metoda z przesiewu, rozmiar z rachunku dla rodziny; decyzja przed startem modelu 4B. Co by to obaliło: przy 4B koszt na bajt 128K wyższy niż 64K w rzeczywistym pomiarze tempa.
 
 ## 🧪 Zadanie
 

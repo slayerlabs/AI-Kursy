@@ -6,7 +6,7 @@ status: do-przerobienia
 author: Arkadiusz Słota
 date: 2026-12-06
 tags: [nauka, mid-training, sft, dpo, rl, mapa]
-format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; teza do podważenia; mini-sprawdzenie; zadanie praktyczne; klucz"
+format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; hipoteza i konkurencyjne wyjaśnienia; mini-sprawdzenie; zadanie praktyczne; klucz"
 zrodlo: "Zrodla.md: OLMo 2 (Tabele 9, 16), Tülu 3 (§2.3), LIMA (abstrakt), Qwen3 (§4, Tabela 21)"
 ---
 
@@ -60,11 +60,11 @@ Pokusa: „po mid-trainingu było 43,7, po SFT 36,9, więc SFT pogorszył model�
 
 Reguła: dwie liczby porównujesz tylko wtedy, gdy pochodzą z tego samego zestawu evali i tej samej procedury.
 
-## 🔁 Teza do podważenia — Twój ruch
+## 🔁 Hipoteza na ławie — Twój ruch
 
-> **Teza:** „Wiedzę model zdobywa wyłącznie w pretreningu; wszystko po nim uczy tylko formy odpowiedzi.”
+> **Hipoteza:** „Wiedzę model zdobywa wyłącznie w pretreningu; wszystko po nim uczy tylko formy odpowiedzi.”
 
-✍️ Napisz własną antytezę. Podpowiedź: spójrz na skalę danych mid-trainingu i na to, co się dzieje z GSM8K. Potem porównaj z nitką N1 w `Nitki-Dialektyczne.md`. (Potem 🔑.)
+✍️ Sformułuj co najmniej dwa konkurencyjne wyjaśnienia z własnymi prognozami (co by je obaliło?). Podpowiedź: spójrz na skalę danych mid-trainingu i na to, co się dzieje z GSM8K. Potem porównaj z hipotezą H1 w [Hipotezy.md](../Hipotezy.md). (Potem 🔑.)
 
 ## ✅ Mini-sprawdzenie (własnymi słowami, potem 🔑)
 
@@ -86,7 +86,7 @@ Cel: mapa etapów dla naszego modelu (Slayer1B albo SlayLiq 1.7B).
 
 ## 🔑 Klucz (dla nauczyciela, nie ujawniaj przed odpowiedzią)
 
-- Teza: antyteza = mid-training 50 mld tok. podnosi GSM8K 3,3 → 43,8 i MMLU 26,9 → 44,3 (OLMo 2 1B, Tabela 9); RLVR podnosi wyniki matematyczne (Tülu 3, Tabela 23). Synteza: decyduje budżet tokenów etapu i rodzaj sygnału (N1).
+- Konkurencyjne wyjaśnienia: mid-training 50 mld tok. podnosi GSM8K 3,3 → 43,8 i MMLU 26,9 → 44,3 (OLMo 2 1B, Tabela 9); RLVR podnosi wyniki matematyczne (Tülu 3, Tabela 23); zysk po krótkim SFT może być formatem, wydobyciem wiedzy, nową wiedzą albo przeciekiem. Co rozstrzyga: krótki SFT A/B/C/D (0/1/3/10 mln tok.) z pomiarem „po literze”, cloze, oceną odporną na format i podziałem na fakty obecne/nieobecne w SFT (H1).
 - Mini 1: mid-training, +40,5 pkt GSM8K. Mini 2: różne zestawy evali (bazowe vs instrukcyjne). Mini 3: SFT uczy przewidywać odpowiedź wzorcową; DPO uczy, która z dwóch odpowiedzi jest lepsza. Mini 4: trafność na niewidzianej części zadań rośnie ponad szum, nie tylko nagroda treningowa.
 - T2: dwie gałęzie od tego samego checkpointu, te same dane, różny tylko harmonogram lr (albo: ten sam harmonogram, różne dane).
 - T3: brakuje m.in. evali wykonywania poleceń (IFEval-podobnych po polsku), oceny rozmowy i zadań z automatycznym sprawdzeniem po polsku.

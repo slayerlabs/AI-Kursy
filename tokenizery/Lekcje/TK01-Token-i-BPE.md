@@ -56,12 +56,12 @@ Kodowanie nowego tekstu = zastosowanie tych samych scaleń w tej samej kolejnoś
 
 v9 i tok64k mają **superwordy**: jeden token obejmuje kilka słów z interpunkcją (`",·"arguments":·{"`). To TK03. Na prawdziwych sesjach agentów (definicje narzędzi to ~43% tekstu zapytania) daje to v9 +20% wobec tokenizera uczonego tylko na tych sesjach.
 
-## 🔁 Teza na ławie
+## 🔁 Hipoteza na ławie
 
-**Teza:** „Lepszy tokenizer = mniej tokenów na ten sam tekst.”
+**Hipoteza:** „Lepszy tokenizer = mniej tokenów na ten sam tekst.”
 Twoja kolej: podważ.
 
-> 🔑 Klucz (dla prowadzącego): kontrargumenty, które uczeń powinien znaleźć: (1) liczy się też **jak** tnie: v8 ma tokeny sklejające `):` z nową linią, co literatura łączy z błędami w kodzie (TK02); (2) tokeny, których model prawie nie widzi, są niedouczone (Magikarp, TK05); (3) Schmidt i in. 2024: mniej tokenów ≠ lepsze wyniki modelu; (4) rozstrzyga model (TK06). Synteza: kompresja to warunek konieczny, nie wystarczający; kryterium obalenia = BPB modelu na tych samych bajtach.
+> 🔑 Klucz (dla prowadzącego): kontrargumenty, które uczeń powinien znaleźć: (1) liczy się też **jak** tnie: v8 ma tokeny sklejające `):` z nową linią, co literatura łączy z błędami w kodzie (TK02); (2) tokeny, których model prawie nie widzi, są niedouczone (Magikarp, TK05); (3) Schmidt i in. 2024: mniej tokenów ≠ lepsze wyniki modelu; (4) rozstrzyga model (TK06). Wniosek: kompresja to warunek konieczny, nie wystarczający; co by to obaliło: BPB modelu na tych samych bajtach.
 
 ## 🧪 Zadanie (5 min)
 

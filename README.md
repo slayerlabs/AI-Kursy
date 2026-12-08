@@ -52,7 +52,7 @@ Jeśli jesteś asystentem AI, który trafił do tego repo:
 |---|---|---|
 | 📖 | porcja: nasz przypadek z liczbą, potem reguła | czytasz |
 | ✅ | sprawdzenie zrozumienia | odpowiadasz, zanim pójdziesz dalej |
-| 🔁 | teza na ławie | szukasz antytezy, potem porównujesz z kluczem |
+| 🔁 | hipoteza na ławie | szukasz konkurencyjnych wyjaśnień z prognozami, potem porównujesz z kluczem |
 | 🔑 | klucz odpowiedzi | odsłaniasz dopiero po własnej odpowiedzi |
 | 🧪 | zadanie | przewidujesz wynik, potem sprawdzasz |
 | 🥊 | sparing (kurs tokenizerów) | odpowiadasz na pytania „z sali”: liczba, źródło, uczciwe „nie wiemy” |

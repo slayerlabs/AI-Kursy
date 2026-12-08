@@ -23,5 +23,5 @@ date: 2026-12-07
 - Skrypt audytu słownika: martwe tokeny, interpunkcja+`\n`, `\n`+wcięcie, najdłuższy token.
 - Skrypt pomiaru sesji agentów kolegi (kontrola v6 = jego POC).
 - Karta testu przesiewu na modelu (karta przed liczbami).
-- [Badania-Dzwignie-Tokenizera](Badania-Dzwignie-Tokenizera.md) i wewnętrzne nitki dialektyczne: nitki N1–N12.
+- [Badania-Dzwignie-Tokenizera](Badania-Dzwignie-Tokenizera.md): zapis badań nad dźwigniami (N8–N15).
 - Ania, `slayerlabs/tokenizer/Ania/tok64k/README.md`: memo z ablacjami (MBPP, `IndentationError`) — źródła pierwotne nieczytane przez nas.

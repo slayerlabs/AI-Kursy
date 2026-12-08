@@ -6,7 +6,7 @@ status: do-przerobienia
 author: Arkadiusz Słota
 date: 2026-12-06
 tags: [nauka, mid-training, wsd, anneal, microanneal, dane]
-format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; teza do podważenia; mini-sprawdzenie; zadanie praktyczne; klucz"
+format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; hipoteza i konkurencyjne wyjaśnienia; mini-sprawdzenie; zadanie praktyczne; klucz"
 zrodlo: "Zrodla.md: OLMo 2 (§2.3, §4.1–4.5, Tabele 9, 11, 12, 14), Olmo 3 (§3.5, Tabele 5, 35), SmolLM3 (Training Configuration, Mid-training), Midtraining Bridges (§2, §4–6), MiniCPM (abstrakt). Karta eksperymentu MP02-E1 (wewnętrzna)."
 ---
 
@@ -50,11 +50,11 @@ OLMo 2 porównał szczytowe lr 3·10⁻⁴ i 6·10⁻⁴: krzywe przecinają si�
 
 Reguła: wynik krótkiej gałęzi nie przenosi się automatycznie na długi trening.
 
-## 🔁 Teza do podważenia — Twój ruch
+## 🔁 Hipoteza na ławie — Twój ruch
 
-> **Teza:** „Na końcu pretreningu większość zysku daje samo wygaszanie lr; dane mają drugorzędne znaczenie.”
+> **Hipoteza:** „Na końcu pretreningu większość zysku daje samo wygaszanie lr; dane mają drugorzędne znaczenie.”
 
-✍️ Napisz własną antytezę. Podpowiedź: rozróżnij miary ogólne (średnia, BPB) od umiejętności specjalistycznych (GSM). Potem porównaj z nitką N2 i z kartą MP02-E1. (Potem 🔑.)
+✍️ Sformułuj co najmniej dwa konkurencyjne wyjaśnienia z własnymi prognozami (co by je obaliło?). Podpowiedź: rozróżnij miary ogólne (średnia, BPB) od umiejętności specjalistycznych (GSM). Potem porównaj z hipotezą H2 w [Hipotezy.md](../Hipotezy.md) i z kartą MP02-E1. (Potem 🔑.)
 
 ## ✅ Mini-sprawdzenie (własnymi słowami, potem 🔑)
 
@@ -77,6 +77,6 @@ Cel: przeczytać kartę MP02-E1 jak recenzent i przewidzieć wynik przed biegiem
 
 ## 🔑 Klucz (dla nauczyciela)
 
-- Teza: antyteza = przypadek 1 (GSM* 28,5 → 27,0 przy samym wygaszaniu, 52,0 z matematyką), microanneale (forma danych zmienia GSM* z 25,0 na 65,5), Midtraining Bridges (zysk głównie w domenach odległych od webu). Synteza: dla miar ogólnych dużo może dać harmonogram, dla umiejętności specjalistycznych decydują dane (N2).
+- Konkurencyjne wyjaśnienia: przypadek 1 (GSM* 28,5 → 27,0 przy samym wygaszaniu, 52,0 z matematyką), microanneale (forma danych zmienia GSM* z 25,0 na 65,5), Midtraining Bridges (zysk głównie w domenach odległych od webu); zysk może dawać samo wygaszanie, nowa wiedza, styl zapisu albo większa waga treści już widzianej. Co rozstrzyga: trzy gałęzie od tego samego checkpointu (A stały lr, B lr → 0, C lr → 0 z nowymi danymi) mierzone na zadaniach w dwóch stylach zapisu i na niewidzianych zadaniach o dopasowanej treści (H2); samo A vs B nie wyklucza żadnego wyjaśnienia.
 - Mini 1: 27,0 vs 52,0. Mini 2: żeby test był krótki i nie odciągał modelu od rozkładu ogólnego; mierzy wkład źródła na tle webu. Mini 3: specjalne tokeny czatu → model emitował je w ewaluacji, GSM8K 49,43 → 0; naprawa: łączenie nowymi liniami. Mini 4: ten sam checkpoint, te same wiersze danych, stały lr vs liniowe wygaszanie (MP02-E1, A vs B).
 - T2: rozrzut 0,891–0,896 (ok. 0,005) → próg dwa razy większy. T5: różna kolejność wierszy miesza efekt lr z efektem danych.

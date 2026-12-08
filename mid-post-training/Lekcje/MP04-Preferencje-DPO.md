@@ -6,7 +6,7 @@ status: do-przerobienia
 author: Arkadiusz Słota
 date: 2026-12-06
 tags: [nauka, dpo, preferencje, delta-learning, dlugosc]
-format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; teza do podważenia; mini-sprawdzenie; zadanie praktyczne; klucz"
+format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; hipoteza i konkurencyjne wyjaśnienia; mini-sprawdzenie; zadanie praktyczne; klucz"
 zrodlo: "Zrodla.md: DPO (abstrakt), Tülu 3 (§5, Tabele 15, 17, 18, 20), Olmo 3 (§4.3, §5.3.1, Tabele 22, 48), OLMo 2 (Tabela 16), SmolLM3 (APO)"
 ---
 
@@ -44,11 +44,11 @@ Tülu 3: powielenie promptów (64 tys. → 383 tys. par przy 64 tys. unikalnych 
 
 Reguła: liczysz unikalne prompty, nie pary.
 
-## 🔁 Teza do podważenia — Twój ruch
+## 🔁 Hipoteza na ławie — Twój ruch
 
-> **Teza:** „Do DPO trzeba jak najlepszych odpowiedzi jako ‘lepszych’; im lepszy nauczyciel, tym lepszy wynik.”
+> **Hipoteza:** „Do DPO trzeba jak najlepszych odpowiedzi jako ‘lepszych’; im lepszy nauczyciel, tym lepszy wynik.”
 
-✍️ Napisz własną antytezę. Podpowiedź: co się stało, gdy w Olmo 3 wszystkie odpowiedzi były „too good”? (Potem 🔑.)
+✍️ Sformułuj co najmniej dwa konkurencyjne wyjaśnienia z własnymi prognozami (co by je obaliło?). Podpowiedź: co się stało, gdy w Olmo 3 wszystkie odpowiedzi były „too good”? Kontekst etapu po DPO: hipoteza H3 w [Hipotezy.md](../Hipotezy.md). (Potem 🔑.)
 
 ## ✅ Mini-sprawdzenie (własnymi słowami, potem 🔑)
 
@@ -71,5 +71,5 @@ Cel: projekt małego DPO dla naszego modelu po SFT.
 
 ## 🔑 Klucz (dla nauczyciela)
 
-- Teza: antyteza = delta learning (różnica jakości ważniejsza niż jakość absolutna), „too good” pule nie pomagają, SFT na samych lepszych szkodzi (Olmo 3, §4.3, §5.3.1). Synteza: kontrast par i kontrola długości.
+- Konkurencyjne wyjaśnienia: delta learning (różnica jakości ważniejsza niż jakość absolutna), „too good” pule nie pomagają, SFT na samych lepszych szkodzi (Olmo 3, §4.3, §5.3.1); zysk może też wynikać z samej długości odpowiedzi. Co rozstrzyga: przy stałym „lepszym” zmieniamy tylko jakość „gorszego” (mały vs duży kontrast), z kontrolą różnicy długości; jeśli zysk rośnie z kontrastem, a nie z jakością absolutną, i nie znika po wyrównaniu długości, wygrywa delta learning.
 - Mini 1: DPO znormalizowane długością, 57,3 przy LR 5×10⁻⁷, β = 5, 1 epoka. Mini 2: pary z dużą różnicą jakości (duży vs mały model); SFT na lepszych odpowiedziach nie daje sygnału „czego unikać”. Mini 3: różnica długości ≤100 tokenów w podzbiorach czatu i wielu tur. Mini 4: brak nowych promptów, tylko duplikaty.

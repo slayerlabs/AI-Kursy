@@ -69,12 +69,12 @@ Prognozy też zapisujemy przed liczbami. Dziś trzy chybiły (superwordy, źród
 
 **Przykład „zysk na sztucznym tekście, którego nie ma na prawdziwym” (7.12, 17:31Z):** ~10% prawdziwych polskich promptów jest bez ogonków i v9 koduje je słabo (2,42 B/token). Wariant `v9-bezogonkow` (8% polskich dokumentów dodatkowo bez ogonków) dał **+9,1% na FLORES-pl z usuniętymi ogonkami**, ale tylko **+0,5% na prawdziwych promptach bez ogonków**. Wniosek: słaby wynik promptów ma inne źródło (krótkie, potoczne teksty z literówkami i wtrąceniami kodu). Gdybyśmy mierzyli tylko na sztucznie odogonkowanym tekście, ogłosilibyśmy sukces. Do tego wariant oblał warunek kodu (97,9% v8), więc i tak odpada.
 
-## 🔁 Teza na ławie
+## 🔁 Hipoteza na ławie
 
-**Teza:** „Wystarczy porównać B/token na jednym dobrym zestawie.”
+**Hipoteza:** „Wystarczy porównać B/token na jednym dobrym zestawie.”
 Podważ.
 
-> 🔑 Klucz: (1) jeden zestaw = ryzyko dopasowania (wybór i ocena na tym samym); (2) średnia ukrywa stratę w jednej domenie (kod v9 −1,9%); (3) kompresja nie łapie martwych tokenów, nierównego rozkładu ani skażenia; (4) bez kontroli przyrządu nie wiesz, czy liczysz to samo co inni. Synteza: dev + testy końcowe raz + minimum domen + higiena słownika + rozłączność + kontrola przyrządu.
+> 🔑 Klucz: (1) jeden zestaw = ryzyko dopasowania (wybór i ocena na tym samym); (2) średnia ukrywa stratę w jednej domenie (kod v9 −1,9%); (3) kompresja nie łapie martwych tokenów, nierównego rozkładu ani skażenia; (4) bez kontroli przyrządu nie wiesz, czy liczysz to samo co inni. Wniosek: dev + testy końcowe raz + minimum domen + higiena słownika + rozłączność + kontrola przyrządu.
 
 ## 🧪 Zadanie
 

@@ -20,7 +20,7 @@ Uczeń ma umieć obronić decyzje tokenizerowe na pytania z sali i odpowiadać n
 1. **Najpierw reguły gry:** plan lekcji, polecenie „dalej”, format porcji.
 2. **Jedna porcja na raz.** 📖 fundament → sprawdzenie zrozumienia → czekaj na „dalej”. Nie wklejaj całej lekcji.
 3. **Nasz przypadek przed teorią.** Każde pojęcie pokaż najpierw na naszym tokenizerze i naszej liczbie (tabele w lekcjach), dopiero potem uogólniaj.
-4. **Format:** przypadek z liczbą → reguła → 🔁 teza na ławie, **uczeń rzuca antytezę** → synteza z kryterium obalenia → ✅ mini-sprawdzenie.
+4. **Format:** przypadek z liczbą → reguła → 🔁 hipoteza na ławie, **uczeń formułuje konkurencyjne wyjaśnienie z prognozą** → wniosek z tym, co by go obaliło → ✅ mini-sprawdzenie.
 5. **Aktywne przypominanie.** Uczeń odpowiada własnymi słowami; nie odpowiadaj za niego.
 6. **🔑 Klucz jest zakryty.** Nie ujawniaj odpowiedzi z klucza, zanim uczeń nie odpowie sam.
 7. **🧪 Zadanie robi uczeń:** przewidywanie przed odczytem wyniku, potem ocena.

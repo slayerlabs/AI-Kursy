@@ -6,7 +6,7 @@ status: do-przerobienia
 author: Arkadiusz Słota
 date: 2026-12-06
 tags: [nauka, sft, instrukcje, dekontaminacja, mieszanka]
-format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; teza do podważenia; mini-sprawdzenie; zadanie praktyczne; klucz"
+format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; hipoteza i konkurencyjne wyjaśnienia; mini-sprawdzenie; zadanie praktyczne; klucz"
 zrodlo: "Zrodla.md: Tülu 3 (§3.2, §4.1–4.3, Tabele 7, 10, 11, 14), Olmo 3 (§4.2, Tabela 47), SmolLM3 (Supervised Finetuning), LIMA (abstrakt), OLMo 2 (§5)"
 ---
 
@@ -59,11 +59,11 @@ Domieszka podniosła trafność „po literze” o ok. 2 pkt, ale po części 2 
 
 Reguła: umiejętność formatu sprawdzasz po kolejnym etapie treningu; chwilowy wzrost po domieszce nie jest nauczoną umiejętnością.
 
-## 🔁 Teza do podważenia — Twój ruch
+## 🔁 Hipoteza na ławie — Twój ruch
 
-> **Teza:** „Do SFT im więcej danych, tym lepiej, więc wrzucamy wszystko, co mamy.”
+> **Hipoteza:** „Do SFT im więcej danych, tym lepiej, więc wrzucamy wszystko, co mamy.”
 
-✍️ Napisz własną antytezę. Podpowiedź: spójrz na LIMA, na dekontaminację i na to, co robi pojedynczy składnik mieszanki w Tabeli 10. (Potem 🔑.)
+✍️ Sformułuj co najmniej dwa konkurencyjne wyjaśnienia z własnymi prognozami (co by je obaliło?). Podpowiedź: spójrz na LIMA, na dekontaminację i na to, co robi pojedynczy składnik mieszanki w Tabeli 10. Potem porównaj z hipotezą H1 w [Hipotezy.md](../Hipotezy.md). (Potem 🔑.)
 
 ## ✅ Mini-sprawdzenie (własnymi słowami, potem 🔑)
 
@@ -76,7 +76,7 @@ Reguła: umiejętność formatu sprawdzasz po kolejnym etapie treningu; chwilowy
 
 Cel: projekt małego SFT dla naszego modelu, z kontrolą formy i kontaminacji.
 
-- [ ] **T1.** Wybierz cel SFT (np. odpowiadanie literą A/B/C/D, nitka N1) i zapisz miarę główną oraz kontrolną.
+- [ ] **T1.** Wybierz cel SFT (np. odpowiadanie literą A/B/C/D, hipoteza H1 w [Hipotezy.md](../Hipotezy.md)) i zapisz miarę główną oraz kontrolną.
 - [ ] **T2.** Zaprojektuj trzy warianty danych (1 / 3 / 10 mln tokenów) i opisz, jak sprawdzisz kontaminację względem MMLU-PL i Belebele-PL.
 - [ ] **T3.** Zapisz, na których tokenach liczysz stratę i jak to sprawdzisz w kodzie (np. maska w jednym przykładzie wypisana obok tekstu).
 - [ ] **T4.** Zapisz prognozę wyniku przed biegiem (trafność po literze i cloze).
@@ -86,5 +86,5 @@ Cel: projekt małego SFT dla naszego modelu, z kontrolą formy i kontaminacji.
 
 ## 🔑 Klucz (dla nauczyciela)
 
-- Teza: antyteza = LIMA (1 000 przykładów uczy formatu), kontaminacja rośnie z każdym nieprzefiltrowanym zbiorem (NuminaMath-TIR −11,3%), składniki mają konkretne skutki (Tabela 10), więcej danych pogarsza TruthfulQA (Tülu 3, §4.2). Synteza: dobór i czystość danych przed ilością.
+- Konkurencyjne wyjaśnienia: LIMA (1 000 przykładów uczy formatu), kontaminacja rośnie z każdym nieprzefiltrowanym zbiorem (NuminaMath-TIR −11,3%), składniki mają konkretne skutki (Tabela 10), więcej danych pogarsza TruthfulQA (Tülu 3, §4.2); zysk z większej ilości danych może być nową wiedzą, samym formatem albo przeciekiem odpowiedzi. Co rozstrzyga: gałęzie SFT 0/1/3/10 mln tok. z oceną odporną na format, podziałem na fakty obecne/nieobecne w danych i wersją przeformułowaną pytań (H1).
 - Mini 1: średnia po tokenach zmienia wagi przykładów przy paddingu, akumulacji i treningu rozproszonym. Mini 2: Persona IF, 72,8 → 53,6. Mini 3: >50% tokenów instancji testowej z dopasowaniem 8-gramowym; zbiór skażony przy >2% instancji evalu. Mini 4: rozrzut ziaren 59,8–60,1.

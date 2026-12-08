@@ -66,12 +66,12 @@ To nie jest argument przeciw czystemu podziałowi, tylko **koszt po drugiej stro
 
 ✅ Sprawdzenie: dlaczego wynik „v9.1 traci na promptach przez nowe linie” nie wystarcza, żeby zmienić regex?
 
-## 🔁 Teza na ławie
+## 🔁 Hipoteza na ławie
 
-**Teza:** „Regex to szczegół implementacyjny. Liczy się słownik.”
+**Hipoteza:** „Regex to szczegół implementacyjny. Liczy się słownik.”
 Podważ.
 
-> 🔑 Klucz: regex wyznacza, które tokeny w ogóle mogą powstać (BPE nie przekracza granic kawałków) i jak model podejmuje decyzje (osobno nowa linia, osobno wcięcie). Dowody u nas: 589 vs 0 tokenów interpunkcja+`\n` (v8 vs v9); 75 martwych tokenów z niespójnego podziału etapów. Schmidt i in. 2024: pretokenizacja ma znaczenie dla wyników modelu. Kryterium obalenia: brak różnicy w BPB kodu i w odsetku `IndentationError` między v8 a v9 przy 150M (karta TOK-AB-01).
+> 🔑 Klucz: regex wyznacza, które tokeny w ogóle mogą powstać (BPE nie przekracza granic kawałków) i jak model podejmuje decyzje (osobno nowa linia, osobno wcięcie). Dowody u nas: 589 vs 0 tokenów interpunkcja+`\n` (v8 vs v9); 75 martwych tokenów z niespójnego podziału etapów. Schmidt i in. 2024: pretokenizacja ma znaczenie dla wyników modelu. Co by to obaliło: brak różnicy w BPB kodu i w odsetku `IndentationError` między v8 a v9 przy 150M (karta TOK-AB-01).
 
 ## 🧪 Zadanie
 

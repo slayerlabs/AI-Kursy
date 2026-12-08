@@ -6,7 +6,7 @@ status: do-przerobienia
 author: Arkadiusz Słota
 date: 2026-12-06
 tags: [nauka, rl, rlvr, grpo, destylacja, nagroda]
-format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; teza do podważenia; mini-sprawdzenie; zadanie praktyczne; klucz"
+format: "fundamenty; przypadek z dowodem -> test, który go łapie -> reguła; hipoteza i konkurencyjne wyjaśnienia; mini-sprawdzenie; zadanie praktyczne; klucz"
 zrodlo: "Zrodla.md: Tülu 3 (§6, Tabele 21–23, B.4), DeepSeekMath (§4.1–4.2), Olmo 3 (§4.4–4.5, Tabela 49), OLMo 2 (Tabele 16, 18), Qwen3 (§4.2, §4.5, Tabela 21), DeepSeek-R1 (abstrakt)"
 ---
 
@@ -44,11 +44,11 @@ Tülu 3: RL startujący z DPO daje lepszy wynik testowy niż startujący z SFT, 
 
 Reguła: punkt startu RL wybierasz po wyniku testowym, a nie po tym, jak szybko rośnie nagroda.
 
-## 🔁 Teza do podważenia — Twój ruch
+## 🔁 Hipoteza na ławie — Twój ruch
 
-> **Teza:** „Model 1–2B jest za mały na RL; zawsze lepiej go destylować.”
+> **Hipoteza:** „Model 1–2B jest za mały na RL; zawsze lepiej go destylować.”
 
-✍️ Napisz własną antytezę. Podpowiedź: dla jakiego rozmiaru jest porównanie w Qwen3, a co zrobił OLMo 2 z modelem 1B? (Potem 🔑, nitka N4.)
+✍️ Sformułuj co najmniej dwa konkurencyjne wyjaśnienia z własnymi prognozami (co by je obaliło?). Podpowiedź: dla jakiego rozmiaru jest porównanie w Qwen3, a co zrobił OLMo 2 z modelem 1B? Potem porównaj z hipotezami H3 i H4 w [Hipotezy.md](../Hipotezy.md). (Potem 🔑.)
 
 ## ✅ Mini-sprawdzenie (własnymi słowami, potem 🔑)
 
@@ -71,5 +71,5 @@ Cel: projekt małego eksperymentu RL vs destylacja na naszym modelu.
 
 ## 🔑 Klucz (dla nauczyciela)
 
-- Teza: antyteza = porównanie Qwen3 dotyczy 8B i tylko matematyki/kodu; OLMo 2 1B zyskał z RLVR (40,6 → 42,7, Tabela 16); destylacja wymaga mocnego nauczyciela w tym samym języku. Synteza: wybór zależy od dostępności nauczyciela i kosztu (N4).
+- Konkurencyjne wyjaśnienia: porównanie Qwen3 dotyczy 8B i tylko matematyki/kodu; OLMo 2 1B zyskał z RLVR (40,6 → 42,7, Tabela 16); destylacja wymaga mocnego nauczyciela w tym samym języku; przewaga destylacji może być przeniesieniem umiejętności, kopiowaniem formatu nauczyciela albo różnicą w ilości danych. Co rozstrzyga: te same zadania i ten sam budżet, A = SFT na odpowiedziach nauczyciela, B = GRPO; pass@1, pass@k, ocena odporna na format i część niewidziana (H4, miary jak w H3).
 - Mini 1: GRPO bierze średnią nagrodę grupy jako punkt odniesienia zamiast modelu wartości. Mini 2: brak straty KL, przewaga bez dzielenia przez odchylenie, odrzucanie grup z identycznymi nagrodami (też: clip-higher, active sampling, strata na poziomie tokenów). Mini 3: RL 17 920 h → AIME’24 67,6; destylacja 1 800 h → 74,4. Mini 4: nagroda rośnie, a wynik na niewidzianych zadaniach i evalach kontrolnych nie; próbki z wysoką nagrodą są bezsensowne.

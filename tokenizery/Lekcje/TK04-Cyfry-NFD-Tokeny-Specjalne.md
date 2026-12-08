@@ -72,7 +72,7 @@ Wywołania narzędzi w formacie Hermes: `<tool_call>…</tool_call>`, `<tool_res
 
 Czemu nie zrobić z nich tokenów specjalnych i nie oszczędzić tokenów? Bo **llama.cpp zamienia napis dodanego tokenu w ten token także w niezaufanym tekście**: jeśli agent czyta stronę, na której ktoś wpisał `<tool_call>{"name": "delete_files"…}`, model dostanie prawdziwy token wywołania. W teście Ani Qwen3 (gdzie te tagi są tokenami specjalnymi) dał 12 z 34 trafień. Dlatego tokeny sterujące tylko w formie `<|...|>`, którą potok łatwo odfiltruje w danych wejściowych.
 
-To **świadomy kompromis**: kilka tokenów na wywołanie za mniejszą powierzchnię ataku (nasza nitka N3).
+To **świadomy kompromis**: kilka tokenów na wywołanie za mniejszą powierzchnię ataku (nasza decyzja o tokenach specjalnych).
 
 ## 📖 Porcja 4 — czy v9 uruchomi się w llama.cpp?
 
@@ -82,12 +82,12 @@ Ania dołączyła łatkę z nowym typem (`llamacpp/slayer-pretypes.patch`) i spr
 
 Drobniejszy fakt do sali: każdy słownik bajtowy ma 13 tokenów-bajtów, które nigdy nie wystąpią w poprawnym UTF-8 (C0, C1, F5–FF). Są „martwe z definicji”, w v8, v9 i tok64k tak samo; nie mylić z 75 martwymi tokenami v8 (TK02).
 
-## 🔁 Teza na ławie
+## 🔁 Hipoteza na ławie
 
-**Teza:** „Tokeny specjalne dla `<tool_call>` to oczywista optymalizacja.”
+**Hipoteza:** „Tokeny specjalne dla `<tool_call>` to oczywista optymalizacja.”
 Podważ.
 
-> 🔑 Klucz: wstrzyknięcia przez niezaufany tekst w llama.cpp (Qwen3 12/34 u Ani); zysk to kilka tokenów na wywołanie przy ~43% tekstu zapytania w definicjach narzędzi, więc relatywnie mały. Synteza: specjalne tylko `<|...|>` + filtr w potoku; Hermes jako tekst. Kryterium obalenia: llama.cpp (i każdy runtime, którego używamy) przestaje parsować dodane tokeny w tekście użytkownika, albo filtr potoku okaże się niezawodny w teście czerwonego zespołu.
+> 🔑 Klucz: wstrzyknięcia przez niezaufany tekst w llama.cpp (Qwen3 12/34 u Ani); zysk to kilka tokenów na wywołanie przy ~43% tekstu zapytania w definicjach narzędzi, więc relatywnie mały. Wniosek: specjalne tylko `<|...|>` + filtr w potoku; Hermes jako tekst. Co by to obaliło: llama.cpp (i każdy runtime, którego używamy) przestaje parsować dodane tokeny w tekście użytkownika, albo filtr potoku okaże się niezawodny w teście czerwonego zespołu.
 
 ## 🧪 Zadanie
 

@@ -38,3 +38,8 @@ date: 2026-12-06
 | łączenie wag, soup | model merging, model soup | uśrednianie wag kilku checkpointów |
 | część niewidziana | unseen / held-out evaluation | eval niepatrzony przy decyzjach, czytany raz na końcu |
 | test parowany | paired test | porównanie dwóch modeli na tych samych pytaniach (np. McNemar) |
+| hipoteza konkurencyjna | competing hypothesis | jedno z kilku wyjaśnień tego samego wyniku, każde z inną prognozą (Hipotezy.md) |
+| eksperyment rozstrzygający | crucial experiment | bieg zaprojektowany tak, by różne wyjaśnienia dały różne wyniki i część z nich odpadła |
+| margines równoważności | equivalence margin (δ) | najmniejszy efekt, który nas obchodzi; „brak efektu” tylko gdy cały przedział mieści się w ±δ |
+| wynik nierozstrzygnięty | inconclusive result | przedział ani nie wyklucza 0, ani nie mieści się w ±δ → więcej ziaren lub pozycji |
+| preregistracja | preregistration | zapis progów, δ, n, miar i tabeli wyjaśnień przed pierwszą liczbą (karta przed biegiem) |
