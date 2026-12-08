@@ -49,6 +49,12 @@ Zasada Arka (7.12): „robimy pod kompetencje tokenizera, niezależnie, kto test
 
 Jeśli zwycięzca na dev przegra na testach końcowych, przeciągnęliśmy dopasowanie. Uczciwie: bench2 dla dwóch pierwszych wariantów v9 widzieliśmy przed ustaleniem kryterium, i tak to opisujemy.
 
+**Przewaga domowa: każdy wygrywa na zestawie, który zna.** Dwa przykłady z 8.12:
+- na naszym dev v9.1 wyprzedzał pOnczka o 3,4% (średnia) i tok64k na polskim przegrywał tylko o 1,6%; na **cudzych** zestawach (KLEJ, WikiText, HumanEval, MBPP, GSM8K, BFCL) przewaga nad pOnczkiem spadła do 0,4% (remis), a na polskim wyszedł remis z obydwoma;
+- parity-aware BPE, który wyrównuje polski i angielski na FLORES, pokazał na FLORES +1,6% ponad zwykłe BPE, a na drugim, niezależnym zestawie zysk zniknął.
+
+Zasada: oprócz dev trzymaj **drugi, niezależny zestaw**, którego nie budowałeś i na którym niczego nie stroisz; zamroź go (sumy kontrolne) i używaj raz, dla zwycięzcy.
+
 ## 📖 Porcja 4 — rozłączność: czy testu nie było w korpusie?
 
 Jeśli tekst testowy był w korpusie tokenizera, tokenizer „zna” go na pamięć i kompresja jest zawyżona.
