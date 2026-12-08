@@ -1,75 +1,75 @@
-# AI-Kursy · SlayerLabs
+# AI Courses · SlayerLabs
 
-Darmowe kursy po polsku o budowie małych modeli językowych, oparte na **prawdziwej pracy zespołu SlayerLabs**: każda lekcja zaczyna się od naszego przypadku i naszych liczb, a dopiero potem przechodzi do teorii i literatury. Uczysz się na decyzjach, które naprawdę podejmowaliśmy, łącznie z błędami i z tym, czego wciąż nie wiemy.
+Free courses on building small language models, based on **real work by the SlayerLabs team**: each lesson starts with our case and our numbers, only then moving on to theory and literature. You learn from decisions we actually made, including our mistakes and what we still do not know.
 
-> **Zasada wszystkich kursów:** „twierdzenie na ławie oskarżonych”. Żadnej tezy bez dowodu: liczba z pomiaru albo praca źródłowa z numerem sekcji lub tabeli. Gdy dowodu nie ma, piszemy „nie wiemy” i jak to sprawdzić.
+> **Principle across all courses:** "the claim in the dock." No claim without evidence: an empirical measurement figure or a primary source with section or table number. When there is no evidence, we write "we don't know" and how to verify it.
 
-## Kursy
+## Courses
 
-| kurs | o czym | lekcje | czas [szac.] | zaczynasz od |
+| course | topic | lessons | time [est.] | start with |
 |---|---|---:|---:|---|
-| **[Tokenizery: od BPE do Wojen tokenizerów](tokenizery/README.md)** | jak działa i jak się mierzy tokenizer; dlaczego Slayer v9 ma czysty podział linii, superwordy i cyfry po 3 od prawej; dlaczego lepsza kompresja to jeszcze nie lepszy model | 6 + sparing (18 pytań) | 6–8 h | [TK01](tokenizery/Lekcje/TK01-Token-i-BPE.md) |
-| **[Mid- i post-training małych modeli](mid-post-training/README.md)** | jak z modelu bazowego zrobić model instruct: wygaszanie lr, SFT, DPO, RL z weryfikowalną nagrodą, ewaluacja i łączenie wag, na przepisach OLMo 2 / Tülu 3, Olmo 3, SmolLM3, Qwen3 | 6 | 6–8 h | [MP01](mid-post-training/Lekcje/MP01-Mapa-Etapow.md) |
+| **[Tokenizers: from BPE to the Tokenizer Wars](tokenizers/README.md)** | how a tokenizer works and how it is measured; why Slayer v9 features clean line splitting, superwords, and digits grouped by 3 from the right; why better compression is not yet a better model | 6 + sparring (18 questions) | 6–8 h | [TK01](tokenizers/lessons/TK01-Tokens-and-BPE.md) |
+| **[Mid- and Post-Training of Small Models](mid-post-training/README.md)** | how to turn a base model into an instruct model: lr cooldown, SFT, DPO, RL with verifiable reward, evaluation, and weight merging, based on recipes from OLMo 2 / Tülu 3, Olmo 3, SmolLM3, Qwen3 | 6 | 6–8 h | [MP01](mid-post-training/lessons/MP01-Training-Stages.md) |
 
-**Dla kogo:** dla osób, które znają podstawy Pythona i wiedzą, czym jest model językowy, a chcą zrozumieć, *dlaczego* modele buduje się tak, a nie inaczej. Nie trzeba GPU: lekcje da się przejść na samym czytaniu i myśleniu, a zadania praktyczne są opcjonalne.
+**Who this is for:** anyone who knows Python basics and understands what a language model is, wanting to understand *why* models are built one way and not another. No GPU required: lessons can be completed purely by reading and thinking; hands-on exercises are optional.
 
-**Co zyskasz:**
-- umiesz wyjaśnić i obronić decyzję projektową liczbą, a nie przekonaniem;
-- rozpoznajesz typowe pułapki: test „zrobiony pod wynik”, martwe tokeny, kompresja mylona z jakością, porównania bez szumu ziaren;
-- umiesz zaprojektować uczciwy eksperyment: kryterium i prognoza zapisane **przed** liczbami.
+**What you will gain:**
+- ability to explain and defend a design decision with numbers, not belief;
+- recognition of typical pitfalls: tests "rigged for the result", dead tokens, compression confused with downstream quality, comparisons lacking seed noise;
+- ability to design a fair experiment: criterion and forecast written down **before** looking at the numbers.
 
-## Jak się uczyć
+## How to Learn
 
-### Samodzielnie
-1. Otwórz README wybranego kursu i idź po kolei (lekcje są ułożone tak, że każda korzysta z poprzedniej).
-2. W każdej lekcji zatrzymuj się przy **✅ sprawdzeniu** i odpowiadaj na głos albo na kartce, **zanim** przeczytasz dalej.
-3. Przy **🔁 tezie na ławie** spróbuj sam podważyć tezę, dopiero potem odsłoń **🔑 klucz**.
-4. Na koniec kursu tokenizerów zrób **[sparing](tokenizery/Sparing.md)**: 18 pytań „z sali”, każde z odpowiedzią.
+### Self-Paced
+1. Open the README of the chosen course and proceed in order (lessons are arranged so that each builds on the previous one).
+2. In each lesson, pause at **✅ check** and answer out loud or on paper **before** reading further.
+3. At **🔁 claim on trial**, try to challenge the hypothesis yourself first, only then reveal the **🔑 answer key**.
+4. At the end of the tokenizers course, take the **[sparring](tokenizers/Practice.md)**: 18 questions "from the floor," each with an answer.
 
-### Z asystentem AI (polecane)
-Każdy kurs ma plik **`AGENTS.md`**, czyli instrukcję dla asystenta AI, który poprowadzi Cię jak nauczyciel: jedna porcja na raz, pytania sprawdzające, zakryty klucz, sparing na końcu.
+### With an AI Assistant (Recommended)
+Each course includes an **`AGENTS.md`** file—an instruction set for an AI assistant to guide you like a tutor: one chunk at a time, check questions, hidden keys, sparring at the end.
 
-1. Sklonuj repo albo pobierz folder kursu:
+1. Clone the repo or download the course folder:
    ```bash
    git clone https://github.com/slayerlabs/AI-Kursy.git
    ```
-2. Otwórz folder w narzędziu z asystentem, które czyta pliki (np. Claude Code, Cursor, Codex CLI, Copilot w VS Code), albo wklej do czatu treść `AGENTS.md` i pierwszej lekcji.
-3. Napisz na start, np.:
-   > Przeczytaj `tokenizery/AGENTS.md` i `tokenizery/README.md`. Poprowadź mnie przez lekcję TK01 według tych zasad. Zacznij od planu i czekaj na moje „dalej”.
-4. Odpowiadaj własnymi słowami. Dobry asystent nie poda Ci odpowiedzi z klucza, zanim sam spróbujesz.
+2. Open the folder in an assistant-enabled tool that reads files (e.g., Claude Code, Cursor, Codex CLI, Copilot in VS Code), or paste the contents of `AGENTS.md` and the first lesson into the chat.
+3. Start by prompting, for example:
+   > Read `tokenizers/AGENTS.md` and `tokenizers/README.md`. Guide me through lesson TK01 according to these rules. Start with the plan and wait for my "next".
+4. Answer in your own words. A good assistant will not give you the key's answer before you try it yourself.
 
-## Dla asystentów AI
+## For AI Assistants
 
-Jeśli jesteś asystentem AI, który trafił do tego repo:
-- **punkt wejścia** to `AGENTS.md` w folderze kursu, o który prosi uczeń (`tokenizery/AGENTS.md`, `mid-post-training/AGENTS.md`); w katalogu głównym jest też krótki [`AGENTS.md`](AGENTS.md) z mapą;
-- prowadź **jedną porcję na raz** i czekaj na „dalej”; **nie ujawniaj 🔑 klucza** przed odpowiedzią ucznia;
-- dowody bierz **tylko** z lekcji i z `Zrodla.md`; gdy liczby nie ma, mów „nie wiem” zamiast zgadywać;
-- pisz po polsku, terminy angielskie w nawiasie przy pierwszym użyciu (słowniczki: `Glosariusz.md`).
+If you are an AI assistant visiting this repo:
+- the **entry point** is `AGENTS.md` in the course directory requested by the learner (`tokenizers/AGENTS.md`, `mid-post-training/AGENTS.md`); the root directory also contains a concise [`AGENTS.md`](AGENTS.md) with a roadmap;
+- deliver **one chunk at a time** and wait for "next"; **do not reveal the 🔑 key** before the learner answers;
+- draw evidence **only** from the lessons and `Sources.md`; when a number is missing, say "I don't know" rather than guessing;
+- teach in English and define technical terms on first use (glossaries: `Glossary.md`).
 
-## Budowa lekcji
+## Lesson Structure
 
-| znak | co to | co robisz |
+| symbol | what it is | what you do |
 |---|---|---|
-| 📖 | porcja: nasz przypadek z liczbą, potem reguła | czytasz |
-| ✅ | sprawdzenie zrozumienia | odpowiadasz, zanim pójdziesz dalej |
-| 🔁 | hipoteza na ławie | szukasz konkurencyjnych wyjaśnień z prognozami, potem porównujesz z kluczem |
-| 🔑 | klucz odpowiedzi | odsłaniasz dopiero po własnej odpowiedzi |
-| 🧪 | zadanie | przewidujesz wynik, potem sprawdzasz |
-| 🥊 | sparing (kurs tokenizerów) | odpowiadasz na pytania „z sali”: liczba, źródło, uczciwe „nie wiemy” |
+| 📖 | chunk: our case with numbers, followed by the rule | read |
+| ✅ | comprehension check | answer before proceeding |
+| 🔁 | hypothesis on trial | look for competing explanations with forecasts, then compare with the key |
+| 🔑 | answer key | reveal only after providing your own answer |
+| 🧪 | exercise | predict the outcome, then verify |
+| 🥊 | sparring (tokenizers course) | answer questions "from the floor": number, source, honest "we don't know" |
 
-## Uczciwie o materiałach
+## Fair Disclosure on Materials
 
-- Liczby pochodzą z naszych pomiarów z **grudnia 2026**: w kursie tokenizerów to kompresja Slayer v6–v9.1 i test na modelach **30M** (test na 150M jeszcze przed nami; wyniki dla 1,27B pochodzą z cytowanej pracy TokEval, nie od nas). Kurs mid/post-training opiera się na przepisach z literatury, a eksperymenty na naszym modelu ~1B są opisane jako karty przed biegiem (w przygotowaniu). Wszystko jest opisane w lekcjach razem z metodą. Tam, gdzie się pomyliliśmy, zostawiliśmy to w tekście, bo to też lekcja.
-- **Pliki tokenizerów:** Slayer v9 jest w [PR #37 w `slayerlabs/tokenizer`](https://github.com/slayerlabs/tokenizer/pull/37); pliki **v9.1** (o którym mówią TK02–TK04) opublikujemy tam po 10.12.2026.
-- Kursy mają status **szkic**: treść jest kompletna, ale będziemy ją poprawiać po kolejnych eksperymentach (np. wynikach testów tokenizerów na większych modelach).
-- Szacunki są oznaczone **[szac.]**.
+- The numbers come from our measurements from **December 2026**: in the tokenizer course, these cover Slayer v6–v9.1 compression and screening on **30M** models (the 150M test is yet to come; results for 1.27B come from the cited TokEval paper, not from us). The mid/post-training course is based on recipes from the literature, while experiments on our ~1B model are documented as pre-run report cards (in preparation). Everything is described in the lessons along with the methodology. Where we made mistakes, we kept them in the text, as that is also a lesson.
+- **Tokenizer files:** Slayer v9 is in [PR #37 in `slayerlabs/tokenizer`](https://github.com/slayerlabs/tokenizer/pull/37); the **v9.1** files (discussed in TK02–TK04) will be published there after 2026-12-10.
+- The courses have draft status: content is complete, but will be updated following further experiments (e.g., results of tokenizer tests on larger models).
+- Estimates are marked **[est.]**.
 
-## Jak pomóc
+## How to Help
 
-Znalazłeś błąd, niejasność albo masz lepsze źródło? Otwórz **issue** albo **pull request**. Najcenniejsze są uwagi typu „ta teza nie ma dowodu” albo „tu liczba nie zgadza się ze źródłem”.
+Found a bug, ambiguity, or have a better source? Open an **issue** or a **pull request**. The most valuable comments are of the form "this claim lacks proof" or "here the number does not match the source."
 
-## Licencja i cytowanie
+## License and Citation
 
-Tekst: **CC BY 4.0** (zob. [LICENSE](LICENSE)). Możesz kopiować, zmieniać i używać, także komercyjnie, z podaniem autorstwa:
+Text: **CC BY 4.0** (see [LICENSE](LICENSE)). You are free to copy, modify, and use it, including commercially, with attribution:
 
-> Arkadiusz Słota i współautorzy, *AI-Kursy*, SlayerLabs, 2026. https://github.com/slayerlabs/AI-Kursy
+> Arkadiusz Słota et al., *AI-Kursy*, SlayerLabs, 2026. https://github.com/slayerlabs/AI-Kursy

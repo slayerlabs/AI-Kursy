@@ -1,0 +1,13 @@
+# TOK-AB-02 · Confirming the 30M screen at 150M
+
+**Status — proposed before the follow-up, after viewing the 30M results.** Arm F (v9.1) was exploratory at 30M. This new card records its origin and a prospective comparison. TOK-AB-01 retains its original four arms and twelve runs.
+
+**Question.** Does the complete v9.1 recipe improve English validation bits per UTF-8 byte (BPB) over v9 at 150M, while preserving Polish BPB? The English screen difference was 0.21 percentage points relative to v8. The screen does not establish that the recipes differ.
+
+**Arms.** Run v7, v8, v9 and v9.1 on the same ordered training bytes with the same architecture, optimizer, seed list and evaluation documents. Pin full tokenizer checksums, code revisions, data manifests and training budgets before launch. The screen identifies v9 as `7cede60c`. Do not infer this identity for other tables labelled v9. To attribute an effect to superwords across numbers, add a matched v9.1 variant toggling only that feature. The v9–v9.1 contrast also includes math8 and pl30.
+
+**Design before launch.** Freeze a fresh held-out document set per language, a common seed list, a fixed run count justified by target precision, and practical margins for English improvement and Polish noninferiority. Use fresh data for confirmation and retain exposed benchmarks for development. Register these choices before training or opening evaluation results. Report results at matched bytes and separately at matched FLOPs. Code and agent scores are descriptive.
+
+**Analysis.** Save negative log likelihood in bits and UTF-8 byte counts per seed and document. Within each language, resample seed pairs and document IDs with replacement, using identical sampled indices across arms and the same sampled documents for each seed. For each seed compute BPB as total sampled bits divided by total sampled bytes, then average the paired BPB differences over sampled seeds. Report the individual seed differences, aggregate effect and interval. With only three seeds, seed-bootstrap intervals are unstable. Increase replication before interpreting narrow intervals. Document-only intervals condition on the trained checkpoints.
+
+**Decision.** For v9.1 minus v9, require the upper confidence limit on English BPB to clear the prespecified improvement margin and the upper limit on Polish BPB to stay within the allowed regression. Use simultaneous intervals for confirmatory contrasts (for example Bonferroni-adjusted intervals for the prespecified family at 95% joint coverage). Report all contrasts and inconclusive outcomes. Threshold crossings from the eight unadjusted screen comparisons remain exploratory.
