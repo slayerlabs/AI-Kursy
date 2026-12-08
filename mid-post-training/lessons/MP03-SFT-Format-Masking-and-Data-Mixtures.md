@@ -59,6 +59,21 @@ On this training trajectory, letter accuracy rose by about 2 percentage points a
 
 Rule: verify formatting capability across subsequent training stages; a transient increase alone cannot establish that the model learned the format, and small shifts near chance must be checked against paired standard errors, choice permutation, and trajectory confounds.
 
+## Would you buy more multiple-choice training data?
+
+You have the checkpoints from Case 3 and enough compute to rescore them. Before opening the results, predict what would happen under each explanation: the model learned the answer-letter convention, or it became better at selecting the correct answer text. Choose the comparison that would change your next data purchase.
+
+Score the same questions in three ways. First use the original letter prompt. Then rotate the options, updating the answer key for each rotation. Finally, omit the options from the prompt and score each candidate completion separately by log probability per character. Keep the question IDs paired across checkpoints. Inspect examples where the scoring methods disagree.
+
+<details>
+<summary>Discuss after recording your predictions</summary>
+
+A gain that moves with the correct letter points to position bias. A gain that survives rotation but disappears when scoring answer text is consistent with learning the response format. Improvement under both formulations warrants a test on fresh questions before buying more data. Cloze scoring changes what context the model sees, so disagreement alone cannot identify a unique cause.
+
+Hugging Face used cloze scoring in small pretraining ablations because letter-choice accuracy could stay near chance early in training. The three-way comparison above is a proposed diagnostic for our checkpoints. [The Smol Training Playbook, ablation evaluations](https://huggingfacetb-smol-training-playbook.hf.space/)
+
+</details>
+
 ## Hypothesis on the bench — Your move
 
 > **Hypothesis:** “For SFT, the more data, the better, so let’s throw in everything we have.”

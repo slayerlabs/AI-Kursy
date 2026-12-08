@@ -61,6 +61,19 @@ Slayer v8 encodes Polish 2–3% more efficiently than v7, and English by 11% (by
 
 Rule: an intrinsic proxy metric (compression) serves as a preliminary screen. Validating model quality requires direct evaluation on downstream models.
 
+## Would you restart a run whose loss looks healthy?
+
+In the SmolLM3 run, training loss looked ordinary while downstream scores lagged the trajectory expected from earlier checkpoints. The new configuration used tensor parallelism, which splits a weight matrix across devices. You have time for one cheap diagnostic before deciding whether to continue an expensive run. What would you inspect, and what observation would change your decision?
+
+<details>
+<summary>Compare your investigation with the reported incident</summary>
+
+The team traced the problem to initialization under tensor parallelism and restarted after roughly one trillion tokens. One way to investigate that explanation cheaply is to initialize a small instance with the same sharding code, reconstruct a partitioned weight matrix, and compare the slices expected to be independently sampled. Identical slices where independent draws are expected would give a reproducible failure before a single optimizer step. Weights deliberately replicated by the architecture are a poor choice for this check.
+
+If initialization passes, which assumption would you check next? For example, rescoring a saved reference checkpoint with the current harness can expose evaluation drift without spending another training step. Record the observed failure and the cost of continuing before recommending a restart. [The Smol Training Playbook, “Fix and Restart vs. Fix on the Fly”](https://huggingfacetb-smol-training-playbook.hf.space/)
+
+</details>
+
 ## Hypothesis on the Bench — Your Turn
 
 > **Hypothesis:** "Weight averaging always improves the model."

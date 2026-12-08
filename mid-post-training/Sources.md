@@ -174,3 +174,7 @@ Read: eval table (MMLU-PL and Belebele-PL rows), data mix table.
 - **SmolLM3**: SFT, APO, and merge details were not extracted (out of scope). The discrepancy of 11.2T vs 11.1T tokens appears within the source itself.
 - **Unread, though existing (found via search)**: "On the Interplay of Pre-Training, Mid-Training, and RL on Reasoning Language Models" (arXiv 2512.07783); surveys "A Survey on LLM Mid-Training" (arXiv 2510.23081) and "Mid-Training of Large Language Models: A Survey" (arXiv 2510.06826); "Learning to Reason as Action Abstractions with Scalable Mid-Training RL" (arXiv 2509.25810). Facts from these have not been verified.
 - **Lack of a direct "distillation vs RL" comparison for 1–3B models** in an open source with a complete recipe: Qwen3 provides a comparison only for 8B (Table 21), and OLMo 2 1B used RLVR (GRPO) without a distillation baseline.
+
+## The Smol Training Playbook (Hugging Face, 2025)
+
+Reading scope: evaluation choices for small ablations, monitoring intermediate checkpoints, and the decision to restart SmolLM3. MP03 adapts the evaluation discussion into a proposed comparison on our saved checkpoints. MP06 uses the reported initialization incident as a debugging exercise. [Original playbook](https://huggingface.co/spaces/HuggingFaceTB/smol-training-playbook)
