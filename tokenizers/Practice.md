@@ -46,7 +46,7 @@ Why? This is the fundamental research question, not an objection to brush aside.
 
 **7. "A difference between 4.78 and 4.72 is just random noise."**
 Why? Understanding what constitutes stochastic variance versus systematic measurement.
-> **Answer.** A fixed tokenizer gives the same count every time on a fixed file. Another sample of documents can change the ranking. Resample paired document IDs, recompute total UTF-8 bytes divided by total tokens for each tokenizer, and report an interval for their difference. Set a practical tolerance before scoring. A zero-margin PL ≥ v9 gate favors the incumbent.
+> **Answer.** A fixed tokenizer gives the same count every time on a fixed file. Another sample of documents can change the ranking. Resample paired document IDs, recompute total UTF-8 bytes divided by total tokens for each tokenizer, and report an interval for their difference. Set a practical tolerance before scoring. A zero-margin PL ≥ v9 gate favors the incumbent. For scale: on dev v2 (blocks of 100 lines, 2,000 resamples) within-sample intervals are ±0.05–0.5%, so differences below about 0.3% are unresolved (v8 vs v9.1 on code: +0.28% [−0.06; +0.61]). The bigger uncertainty is the data source: pOnczek v2 vs v9.1 is −1.89% [−2.02; −1.74] on our dev set but level on the external frozen set once MBPP line endings are normalised (home advantage). See TK05.
 
 ---
 
@@ -66,7 +66,7 @@ Why? In-model mathematics.
 
 **10b. "pOnczek has numeric superwords (`2026-`, `HTTP 200`) and compresses agent sessions better. Why don't you?"**
 Why? Every lever carries a cost elsewhere.
-> **Answer.** Verified across 1,800 random numbers spanning 4–12 digits: splitting consistent with "chunks of 3 from the right" is satisfied by v9 in **100%** of cases, by pOnczek in **19%** (`3201` → `32|01`), and by v8 in 32%. We took his idea and implemented a constrained version: superwords across numbers up to 3 digits, while longer numbers are strictly split in 3s from the right (`v9-xd3b`). This yields: **+2.9% on average (in-house; vs pOnczek's 3.4% on internal corpora and 0.4% on external benchmarks), agent sessions +2%, R2L 100%, 0 dead tokens**. His unconstrained version yielded +3.4% on home data, but R2L fell to 19%.
+> **Answer.** Verified across 1,800 random numbers spanning 4–12 digits: splitting consistent with "chunks of 3 from the right" is satisfied by v9 in **100%** of cases, by pOnczek in **19%** (`3201` → `32|01`), and by v8 in 32%. We took his idea and implemented a constrained version: superwords across numbers up to 3 digits, while longer numbers are strictly split in 3s from the right (`v9-xd3b`). This yields: **+2.9% on average (in-house; our lead over pOnczek is 3.4% on internal corpora, but on the external set we are level once MBPP line endings are normalised), agent sessions +2%, R2L 100%, 0 dead tokens**. His unconstrained version yielded +3.4% on home data, but R2L fell to 19%.
 
 **10c. "So our colleague's recipe was better by 0.5 points. Why not adopt it?"**
 Why? Pre-registered rule versus post-hoc outcome.
@@ -86,7 +86,7 @@ Why? Real-world data can be unnormalized.
 
 **13. "Why 64K? Large modern models use 128K–200K."**
 Why? A long-term commitment spanning the entire model family.
-> **Answer.** The screening run validates the **tokenization methodology** at 64K. Vocabulary size is an independent architectural decision: across a model family scaling 1B → 4B → larger, the byte-level parameter cost trade-off yields for 128K: 1B +4%, 4B −3%, 11B −6% [EST., Ania's formula]. For context, scaling to 65,536 embeddings with an embedding dimension of 384 allocates 25.2M parameters to vocabulary embeddings out of a 32–39M total parameter budget. Note that Lotz's transfer results across 350M to 2.7B regimes do not validate this smaller 30M scale. v9-128K: an average of +10% bytes/token compared to v9-64K, code +5% relative to v8. Current recommendation: target 128K, with the final commitment made prior to training the 4B model.
+> **Answer.** The screening run validates the **tokenization methodology** at 64K. Vocabulary size is an independent architectural decision: across a model family scaling 1B → 4B → larger, the byte-level parameter cost trade-off yields for 128K: 1B +4%, 4B −3%, 11B −6% [EST., Ania's formula]. For context, in the 30M screen 65,536 embeddings with an embedding dimension of 384 take 25.2M parameters out of 51.7M in total (48.6%; ~27M non-embedding). Note that Lotz's transfer results across 350M to 2.7B regimes do not validate this small scale. v9-128K: an average of +10% bytes/token compared to v9-64K, code +5% relative to v8. Current recommendation: target 128K, with the final commitment made prior to training the 4B model.
 
 **14. "Why mandate a single shared tokenizer across the entire family?"**
 Why? Speculative drafting, distillation, architectural expansion.

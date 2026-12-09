@@ -67,7 +67,7 @@ If you are an AI assistant visiting this repo:
 
 ## Fair Disclosure on Materials
 
-- The numbers come from our measurements from **December 2026**: in the tokenizer course, these cover Slayer v6–v9.1 compression and screening on **30M** models (the 150M test is yet to come; results for 1.27B come from the cited TokEval paper, not from us). The mid/post-training course is based on recipes from the literature, while experiments on our ~1B model are documented as pre-run report cards (in preparation). Everything is described in the lessons along with the methodology. Where we made mistakes, we kept them in the text, as that is also a lesson.
+- The numbers come from our measurements from **December 2026**: in the tokenizer course, these cover Slayer v6–v9.1 compression and screening on small models labelled **30M** (~27M non-embedding / ~52M total parameters; the 150M test is yet to come; results for 1.27B come from the cited TokEval paper, not from us). The mid/post-training course is based on recipes from the literature, while experiments on our ~1B model are documented as pre-run report cards (in preparation). Everything is described in the lessons along with the methodology. Where we made mistakes, we kept them in the text, as that is also a lesson.
 - **Tokenizer files:** Slayer v9 is in [PR #37 in `slayerlabs/tokenizer`](https://github.com/slayerlabs/tokenizer/pull/37); the **v9.1** files (discussed in TK02–TK04) will be published there after 2026-12-10.
 - The courses have draft status: content is complete, but will be updated following further experiments (e.g., results of tokenizer tests on larger models).
 - Estimates are marked **[est.]**.
