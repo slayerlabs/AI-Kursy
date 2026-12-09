@@ -67,7 +67,7 @@ The table above changes the regex and the superword stage at once. A reviewer's 
 | **two-stage v9.1-64K** (48,896 + 16,384 superwords) | **65,536** | **4.478** | **4.609** | **3.558** |
 | two-stage v9.1-128K | 131,072 | 5.023 | 5.036 | 3.863 |
 
-At the same 65,536 entries, replacing the last 16,384 rare single-word tokens with superwords gives **+6.4% on Polish, +16.4% on English and +18.4% on code**. A separate in-house build (same v9.1 recipe and data, 64K with and without stage 2, 300 MB sample, dev v2+v3) gave +18.1% on average: Polish +8.5–8.8%, English +20–21%, code +16.2%, agent +30.8%, mathematics +26.8%, chat +14.4%. Polish gains least: long inflected words form fewer repeated multi-word chunks than "of the" or `", "name": "`.
+At the same 65,536 entries, replacing the last 16,384 rare single-word tokens with superwords gives **+6.4% on Polish, +16.4% on English and +18.4% on code**. A separate in-house control (same v9.1 recipe, the full 2.3 GB of data, 64K with and without stage 2, dev v2+v3) gives +18.1% on average (95% interval +17.9% to +18.4%): Polish +8.5% (prose +8.9%), English +20.0% (prose +21.1%), code +16.9%, agent +30.6%, mathematics +26.8%, chat +14.2%. A 300 MB build gave almost the same. Polish gains least: long inflected words form fewer repeated multi-word chunks than "of the" or `", "name": "`.
 
 This is compression, not model quality. Shorter sequences and a smaller KV cache follow arithmetically; whether stage 2 also lowers the model's bits per byte and leaves code syntax intact is the question TOK-AB-02 tests (a fourth arm, "v9.1 without stage 2", has been proposed for exactly this contrast).
 
