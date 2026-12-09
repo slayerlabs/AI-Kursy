@@ -37,7 +37,7 @@ Your earlier single-seed run (38.9M parameters): Arm A outperformed Arm B by 0.3
 
 With three independent normal seed observations, the baseline SD has two degrees of freedom. Its 95% interval for the population SD is approximately 0.52 to 6.28 times the observed SD. This describes uncertainty in SD, not a confidence interval on the threshold or the v9.1–v9 effect.
 
-The prospective 150M comparison includes both v9 and v9.1. It specifies unpaired (Welch) tests across tokenizers, a decision over all four trained domains with Holm correction, practical margins, an IndentationError and code-generation check from the first stage, and a separate single-feature ablation. [Follow-up card TOK-AB-02](../cards/TOK-AB-02.md)
+The follow-up, TOK-AB-02 version 1.1, is frozen and reviewed but not yet run (2026-12-09). It fixes seven weaknesses of TOK-AB-01: a BPB evaluator biased against weaker compression (18.8% more context cuts for v8), separate training orders per arm, a confounded equal-FLOP comparison, unseparated and partly overlapping validation data, a split error budget, leaking generation prompts, and a single scale. Arms: v9.1, its single-feature control PR #37 and v8, optionally v9.1 without stage 2. [Follow-up card TOK-AB-02](../cards/TOK-AB-02.md)
 
 ## Segment 3 — What Scale Is Sufficient?
 
