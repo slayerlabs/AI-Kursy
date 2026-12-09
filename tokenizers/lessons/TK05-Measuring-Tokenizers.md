@@ -118,6 +118,10 @@ Placed into the leaderboard's table (computed locally from its API on 2026-12-09
 
 **Competitor check before a public claim.** The leaderboard listed only older Bielik checkpoints. Bielik v3 uses a new Polish vocabulary (APT4, 32,000 entries; arXiv 2604.10799), shared token for token across the 1.5B, 4.5B, 7B and 11B v3 models. Measured on the leaderboard set: 3.36 B/token on Polish, against 4.478 for v9.1-64K. One public quantized Bielik-11B-v3 repository still ships the older v2.3 vocabulary (32,128 entries), so identify a competitor by its vocabulary, not by its repository name.
 
+**A submission is a one-shot release.** The leaderboard refuses a second evaluation of the same repository revision, and its Space restarted during our first evaluation, losing it. Before submitting, test loading exactly as the evaluator does (`AutoTokenizer`, `trust_remote_code=False`, `clean_up_tokenization_spaces=false`, `unk_token` null, special tokens in the text round-tripping with 0 byte difference). After submitting, confirm the result in the results repository, not in the browser view.
+
+**A gate that compares strings switches off silently.** Our stage-2 filter (skip superwords that start with a digit) checked whether the regex was exactly the v9.1 string. Variants with a changed regex passed it without filtering, and 265 unreachable tokens appeared in the screening builds until an independent review of the trainer code caught it. The binding gate is now a reachability check (`martwe.py`) that encodes every token through the full pre-tokenizer. Gate on the property you need, not on an identifier that stands in for it.
+
 Mini-check: why does EBPB with V_obs flatter a tokenizer that has many unused tokens?
 
 ## Hypothesis on trial
