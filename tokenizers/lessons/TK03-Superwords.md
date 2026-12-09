@@ -54,6 +54,25 @@ Ania's numbers on her bench2 suite (B/token, higher = better):
 
 Model-level evidence exists in the literature: SuperBPE at 8B, with the same 200K vocabulary and the same compute budget, yielded **+4.0 pp on average across 30 tasks (MMLU +8.2)** and 27% less inference compute. That is not our model, but it indicates the direction.
 
+**Superwords are in production, not only in papers (checked 2026-12-09).** LG's K-EXAONE (236B MoE, 23B active, public on Hugging Face since 2025-12-26) states in its technical report (arXiv 2601.01739, Section 2.2): "we adopt SuperBPE … superword tokens make up about 20% of the K-EXAONE's vocabulary". llama.cpp master ships pre-tokenizer types whose regex joins words across a space (`exaone-moe`, `raon`). Most families (Llama 3, Qwen, GPT-4o, Bielik) still split on spaces. A COLM 2026 paper (Schmidt et al., *Faster Superword Tokenization*, arXiv 2604.05192) names training time as the barrier to wider adoption and reports a 600× faster implementation. Our own first answer to this question ("not in large production models") was wrong: we had checked papers but not the serving engines. Check the code that runs models, not only the literature.
+
+## Portion 3b — how much stage 2 alone yields at the same vocabulary size
+
+The table above changes the regex and the superword stage at once. A reviewer's sharper question: how much do superwords add **at an identical vocabulary size**, rather than through 16,384 extra slots? Our 128K tokenizer answers it for free. Its stage 1 runs on the same sample and the same word split up to 98,048 tokens, so its prefix of IDs 0–65,279 is a pure stage-1 vocabulary of exactly the 64K size. Measured on the external eduagarcia benchmark (3,990 Polish, 8,513 English and 4,260 code documents; computed by one reviewer and reproduced independently from the published files, all variants lossless):
+
+| variant (same corpus, same pre-tokenizer family) | vocabulary | PL B/token | EN B/token | code B/token |
+|---|---:|---:|---:|---:|
+| stage 1 of the 64K build (prefix 48,896) | 49,152 | 4.037 | 3.866 | 2.954 |
+| **pure stage 1 at 64K** (prefix 65,280 of 128K) | **65,536** | **4.209** | **3.960** | **3.005** |
+| **two-stage v9.1-64K** (48,896 + 16,384 superwords) | **65,536** | **4.478** | **4.609** | **3.558** |
+| two-stage v9.1-128K | 131,072 | 5.023 | 5.036 | 3.863 |
+
+At the same 65,536 entries, replacing the last 16,384 rare single-word tokens with superwords gives **+6.4% on Polish, +16.4% on English and +18.4% on code**. A separate in-house build (same v9.1 recipe and data, 64K with and without stage 2, 300 MB sample, dev v2+v3) gave +18.1% on average: Polish +8.5–8.8%, English +20–21%, code +16.2%, agent +30.8%, mathematics +26.8%, chat +14.4%. Polish gains least: long inflected words form fewer repeated multi-word chunks than "of the" or `", "name": "`.
+
+This is compression, not model quality. Shorter sequences and a smaller KV cache follow arithmetically; whether stage 2 also lowers the model's bits per byte and leaves code syntax intact is the question TOK-AB-02 tests (a fourth arm, "v9.1 without stage 2", has been proposed for exactly this contrast).
+
+Check: why is the 128K prefix a fairer control than the 48,896-token stage-1 vocabulary?
+
 ## Portion 4 — saturation: why more stopped helping
 
 Today we measured (dev = our set, criterion prespecified before observing numbers):
@@ -93,4 +112,4 @@ Compare v9 against v9-sw32k using the variant selection script (geometric mean a
 2. "Superwords are merely an artificial trick designed to game compression benchmarks."
 3. "What happens when a user cuts off a prompt mid-phrase?"
 
-> **Answer.** (1) Measured: +0.1% on average, while Polish slipped below v9 (failing the PL ≥ v9 guardrail); saturation: only +543 space-prefixed tokens gained for an extra +8K vocabulary budget. (2) SuperBPE reported downstream model gains (+4.0 pp at 8B scale, matched vocabulary and compute budget), and we evaluate this via a screening protocol with predefined scorecards prior to unblinding metrics. (3) It tokenizes non-canonically relative to training distribution (up to 59% of agent prompts in tok64k); we mitigate this by anchoring boundaries on newlines or using token healing, subject to empirical validation in practice.
+> **Answer.** (1) Measured: +0.1% on average, while Polish slipped below v9 (failing the PL ≥ v9 guardrail); saturation: only +543 space-prefixed tokens gained for an extra +8K vocabulary budget. (2) At an identical 64K vocabulary, superwords add +6.4% (PL), +16.4% (EN) and +18.4% (code) on an external benchmark; SuperBPE reported downstream model gains (+4.0 pp at 8B scale, matched vocabulary and compute budget); a 236B production model (K-EXAONE) allocates ~20% of its vocabulary to superwords; and we evaluate the model-level effect via a screening protocol with predefined scorecards prior to unblinding metrics. (3) It tokenizes non-canonically relative to training distribution (up to 59% of agent prompts in tok64k); we mitigate this by anchoring boundaries on newlines or using token healing, subject to empirical validation in practice.

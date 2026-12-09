@@ -97,6 +97,29 @@ Forecasts are also recorded before seeing numbers. Today three missed (superword
 
 **Example of "a gain on synthetic text that vanishes on real data" (07.12, 17:31Z):** ~10% of real Polish prompts lack diacritics, and v9 encodes them poorly (2.42 B/token). Variant `v9-bezogonkow` (8% of Polish documents additionally stripped of diacritics) yielded **+9.1% on FLORES-pl with diacritics removed**, but only **+0.5% on real diacritic-free prompts**. Conclusion: the weak prompt performance stems from a different root cause (short, colloquial texts containing typos and inline code snippets). Had we evaluated exclusively on synthetically stripped text, we would have declared a false victory. Furthermore, the variant failed the code threshold (97.9% of v8) and is rejected on those grounds as well.
 
+## Segment 6 — an external leaderboard as an instrument check (2026-12-09)
+
+On 2026-12-09 we submitted v9.1-64K and v9.1-128K to the public Multilingual Tokenizer Leaderboard (`eduagarcia/multilingual-tokenizer-leaderboard` on Hugging Face: 14 languages plus code, 172 MB of text, several thousand tokenizers). It is automatic: the Space evaluates the submission and writes the result straight to its results dataset, with no manual approval step.
+
+**First, reproduce their number.** Before submitting, we computed the leaderboard's metrics locally on its own dataset and matched a known row (APT3: 3.898 in their table and ours). After submission, the official results matched our local numbers to the third decimal:
+
+| official result | PL B/token | EN B/token | code B/token | lossless |
+|---|---:|---:|---:|---:|
+| v9.1-128K | 5.023 | 5.036 | 3.863 | 100% |
+| v9.1-64K | 4.478 | 4.609 | 3.558 | 100% |
+
+Placed into the leaderboard's table (computed locally from its API on 2026-12-09), both are ahead of every lossless tokenizer on Polish (the previous lossless leader, papuGaPT2, has 4.204 B/token), and v9.1-64K leads all tokenizers with at most 65K entries on English. On the default global view they rank in the hundreds: 11 of its 14 columns are languages absent from our training corpus (Korean, Chinese, Arabic and others fall back to bytes). Report the view that matches the intended use, and say which view it is. Our Polish web and wiki domains may overlap with the leaderboard's (home advantage), so "first on Polish" is a signal, not proof.
+
+**The metric hides a trap.** The leaderboard's EBPB is (T · log₂ V + 8 · D_byte) / B, with T tokens, B bytes, and D_byte the byte edit distance after a round trip (0 for lossless tokenizers). The default variant uses V_obs, the number of distinct tokens actually used on the sample, which depends on sample size and rewards tokenizers that leave tokens unused. With the full vocabulary instead (EBPB_full), v9.1-64K on Polish is 3.39 with V_obs and 3.57 with the full vocabulary; on code, 4.28 vs 4.50. Between two 64K tokenizers, log₂ V is constant (16 bits), so EBPB_full carries no information beyond B/token. Compare with EBPB_full, and only across different vocabulary sizes.
+
+**The interface hides another.** The default sort (fertility, no lossless filter) puts broken WordPiece tokenizers at the top, ones that collapse a whole document into a single `[UNK]`. Sorting by EBPB, where the 8 · D_byte penalty pushes them down, shows the real ranking.
+
+**More data does not rescue a saturated recipe.** With the same recipe on growing samples (dev v2+v3, mean vs the 30 MB build): 100 MB +1.15%, 300 MB +1.64%, 1 GB +1.78%, 2.3 GB (v9.1) +1.87%. Each tripling adds less; v9.1 sits on the flat part of the curve.
+
+**Competitor check before a public claim.** The leaderboard listed only older Bielik checkpoints. Bielik v3 uses a new Polish vocabulary (APT4, 32,000 entries; arXiv 2604.10799), shared token for token across the 1.5B, 4.5B, 7B and 11B v3 models. Measured on the leaderboard set: 3.36 B/token on Polish, against 4.478 for v9.1-64K. One public quantized Bielik-11B-v3 repository still ships the older v2.3 vocabulary (32,128 entries), so identify a competitor by its vocabulary, not by its repository name.
+
+Mini-check: why does EBPB with V_obs flatter a tokenizer that has many unused tokens?
+
 ## Hypothesis on trial
 
 **Hypothesis:** "It is sufficient to compare B/token on a single good evaluation set."
